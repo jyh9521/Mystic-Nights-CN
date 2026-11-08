@@ -72,8 +72,26 @@ def main() -> None:
         plaintext = {r["resource"]: r for r in auxiliary["agreement"]}
         full_details = {"names": names, "auxiliary": auxiliary}
     additional = {"additional_font_texts": subtitle_texts} if subtitle_catalogue is not None else {}
+    from mysticnights.font_mapping import configured_font_mapping, mapping_digest
+    persistent_mapping = configured_font_mapping(locale_dir, config, version)
+    if persistent_mapping is not None:
+        additional["existing_mapping"] = persistent_mapping["mapping"]
     replacements, font, protected = localized_resources(image, catalogue, config, font_spec, font_path, elf_recipe,
                                                          version=version, name_targets=name_targets, plaintext_replacements=plaintext, **additional)
+    if config.get("save_text_history"):
+        from mysticnights.save_audit import require_saved_text_abi, validate_history
+        relative = Path(config["save_text_history"])
+        path = (locale_dir / relative).resolve()
+        if relative.is_absolute() or ".." in relative.parts or not path.is_relative_to(locale_dir.resolve()):
+            raise ValueError("Saved-text history escapes locale directory")
+        history = json.loads(path.read_text(encoding="utf-8"))
+        save_layout = json.loads((ROOT / "assets/save-data-layout.json").read_text(encoding="utf-8"))
+        room_fields = [r for r in catalogue["entries"] if r.get("command") == "ALIAS" and r["kind"] == "script"]
+        selected = {r["id"]: r for r in catalogue["entries"]}
+        macro_fields = [selected[key] for key in save_layout["macro"]["default_field_ids"]]
+        validate_history(history, room_fields, macro_fields, version["iso"]["sha256"], args.locale)
+        full_details["saved_text_abi"] = require_saved_text_abi(
+            history, catalogue["entries"], font.mapping, version["iso"]["sha256"], args.locale)
     if catalogue["profile"] == "full-text":
         from mysticnights.font import encode_text
         from mysticnights.linked_names import discover_name_links, patch_linked_names
@@ -186,6 +204,9 @@ def main() -> None:
                 "coverage": catalogue.get("coverage", {}),
                 "full_text": full_details,
                 "sparse_ranges": len(patch["ranges"])}
+        if persistent_mapping is not None:
+            manifest["font"]["persistent_mapping"] = persistent_mapping
+            manifest["font"]["persistent_mapping_sha256"] = mapping_digest(persistent_mapping)
         write_json(work / "manifest.json", manifest)
         by_id = {row["id"]: row for row in catalogue["entries"]}
         preview_ids = config.get("preview_ids", list(by_id))

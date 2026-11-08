@@ -1,6 +1,21 @@
 # 当前定稿构建与本地存储
 
-## 当前运行反馈版
+## 2026-11-08：当前交付与本地清理
+
+当前标准镜像仍为 `build/full-text/Mystic-Nights-zh-CN-full-text.iso`，SHA-256 `07729d5461291d94ac85b49e6f9b71b87c1292cc7083570579bc35af33c01c80`；原盘 SHA-256 `4eacce4ea467ade6ac04f7006c216d8ba6504661bc0e3d11ac990eed7e379c3b` 保持。固定主字码、存档文字审计和同稿高清重建源码分别见 [SAVE_LABEL_COMPATIBILITY.md](SAVE_LABEL_COMPATIBILITY.md)、[SAVE_TEXT_AUDIT.md](SAVE_TEXT_AUDIT.md)、[HD_LOCALIZATION.md](HD_LOCALIZATION.md)。下方 2026-11-06 的镜像身份和存储数字为历史记录。
+
+本次按完整文件集、绝对路径、重解析点和删除前 SHA 预检，清除 27,110 个旧候选、隔离测试、重复母稿导出、旧源码副本、验证镜像和 Python 缓存，共 25,602,493,967 逻辑字节。独有研究记录和中间稿先逐成员校验后压缩为 `build/cleanup-20261108/retired-experiments.zip`（484,026,609 字节，SHA-256 `2426172806a3c01513246755858fb73ca7519a1cc0356ac7ff975ff4aea99fe1`）。相同文件由保留输入重建，旧 ISO 由保留的原盘与 MNP 重建，不把完整重复游戏文件塞进归档。
+
+高清目录含硬链接，不能把全部逻辑字节称为回收量。按 NTFS 文件存储大小与全部硬链接的删除闭包计算，扣除证据归档后净回收约 12,645,679,868 字节（11.78 GiB；不含新文本记录和目录元数据）。全盘空闲空间变化另存报告，不与其他进程的空间变化混算。
+
+- 保留原盘、最新测试 ISO、当前完整高清成品和材质基包、当前同尺寸对比网页与 ZIP、锁定字体和依赖。`build/save-label-fix-20261108/MODIFIED_FILE.iso` 仍是最新镜像的硬链接，不是第三份独立镜像。
+- 保留真实安装收据及全部 before 备份链、记忆卡完整备份、可逆差分和格式研究。旧 `BASELINE_PACKAGE` 的 manifest/MNP 等资料保持；其中旧完整 ISO 与两份回滚测试 ISO 清除。旧重复 `BASELINE_MANIFEST.json` 由保留的 `BASELINE_PACKAGE/manifest.json` 恢复。
+- 当前 `pcsx2/`、实际 profile 的配置/补丁/记忆卡/即时存档、实际安装纹理和其他项目均保持原字节；不启动模拟器，不重画图字，不修改译文。
+
+详细清单、硬链接计数、原样命令、退出码与独立恢复结果位于 `build/cleanup-20261108/`。其可执行 `ROLLBACK.sh <新隔离目录> [--link-duplicates]` 只重建到新的清理记录子目录，不覆盖现用交付；大文件可使用不可变硬链接节省测试空间。当前源码只规范两份新 JSON 的 LF 和一份 Python 文件的末尾空行；JSON 值不变。生成内容和本地证据继续由 Git 忽略。
+
+
+## 2026-11-06 运行反馈版（历史）
 
 最新标准 ISO 为 `820af76e83fdeddf79d067f53b604f0c67c08178bcec0a10afc564c01d2fd89a`；下方 d8db7a92 冻结重建是前版。当前修改源码 `ea8e4290b79ec3cdfa4888c5a613881e6dd3ce5a` 的干净归档和标准输出共 1387 件字节一致，标准回滚脚本在独立副本实际恢复全部原盘字节。
 

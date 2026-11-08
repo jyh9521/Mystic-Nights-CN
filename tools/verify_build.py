@@ -276,6 +276,15 @@ def modified(original, image, manifest, *, font_path: Path | None = None, subtit
     original_slots(original, entries)
     mapping = manifest["font"]["mapping"]
     require(len(mapping) == len(set(mapping.values())), "Duplicate glyph assignments")
+    if "persistent_mapping" in manifest["font"]:
+        from mysticnights.font_mapping import validate_font_mapping, mapping_digest
+        document = manifest["font"]["persistent_mapping"]
+        pinned = validate_font_mapping(document, locale=manifest["locale"],
+                                       original_iso_sha256=manifest["original"]["sha256"])
+        require(mapping_digest(document) == manifest["font"].get("persistent_mapping_sha256"),
+                "Persistent font mapping digest mismatch")
+        require(mapping == pinned, "Build renumbered or omitted persistent font assignments")
+        print(f"FONT_MAPPING PASS pinned={len(pinned)} assignments=unchanged")
     ranges = {"RES/SYSTEM.RES": []}
     subtitles = verify_cutscene_subtitles(original, image, manifest, ranges, catalogue_path=subtitle_catalog)
     layout = manifest.get("full_text", {}).get("text_layout")

@@ -62,6 +62,46 @@ class BuildCliTests(unittest.TestCase):
         self.assertEqual(result.exception.code, 2)
         self.assertFalse(self.output.exists())
 
+    def test_persistent_mapping_is_passed_to_resource_builder(self):
+        """A new character must not renumber names already written in saves."""
+        config_path = self.root / "locales/xx/config.json"
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        config["font_mapping"] = "font-mapping.json"
+        self.write("locales/xx/config.json", config)
+        document = {"format": "persistent-font-mapping", "version": 1, "locale": "xx",
+                    "original_iso_sha256": "0" * 64, "mapping": {"中": 0xA4A1}}
+        self.write("locales/xx/font-mapping.json", document)
+        args = ["build_locale.py", "--iso", "sample.iso", "--locale", "xx",
+                "--output", str(self.output)]
+        with patch.object(build_locale, "ROOT", self.root), patch.object(sys, "argv", args), \
+             patch.object(build_locale, "verify_original", return_value=object()), \
+             patch.object(build_locale, "localized_resources", side_effect=RuntimeError("stop after font seam")) as build:
+            with self.assertRaisesRegex(RuntimeError, "stop after font seam"):
+                build_locale.main()
+        self.assertEqual(build.call_args.kwargs.get("existing_mapping"), document["mapping"])
+
+    def test_saved_text_abi_gate_precedes_iso_publication(self):
+        config_path = self.root / "locales/xx/config.json"
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        config["save_text_history"] = "history.json"
+        self.write("locales/xx/config.json", config)
+        self.write("locales/xx/history.json", {"fixture": "historical bytes"})
+        self.write("assets/save-data-layout.json", {"macro": {"default_field_ids": []}})
+        font = SimpleNamespace(mapping={"中": 0xA4A1})
+        args = ["build_locale.py", "--iso", "sample.iso", "--locale", "xx",
+                "--output", str(self.output)]
+        with patch.object(build_locale, "ROOT", self.root), patch.object(sys, "argv", args), \
+             patch.object(build_locale, "verify_original", return_value=object()), \
+             patch.object(build_locale, "localized_resources", return_value=({}, font, [])), \
+             patch("mysticnights.save_audit.validate_history"), \
+             patch("mysticnights.save_audit.require_saved_text_abi", side_effect=ValueError("ABI changed")) as gate, \
+             patch.object(build_locale, "replace_files") as publish:
+            with self.assertRaisesRegex(ValueError, "ABI changed"):
+                build_locale.main()
+        self.assertEqual(gate.call_args.args[2], font.mapping)
+        publish.assert_not_called()
+        self.assertFalse(self.output.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

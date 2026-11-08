@@ -1,5 +1,21 @@
 # 文件格式
 
+## PS2 卡只读目录与持久显示字段 — Verified offline
+
+只读实现 `ps2_memory_card.py` 根据 [Ross Ridge/mymc 格式研究（PCSX2 v2.9.155 保留版）](https://github.com/PCSX2/pcsx2/blob/v2.9.155/pcsx2/Reference/PS2-MemoryCardFileSystem.htm) 独立编写。使用 superblock 几何、双重间接 FAT 和 512 字节目录项区分在用文件、删除项和保留备份块；数据＋spare 镜像与纯数据镜像分别按长度验证，循环/交叉链、越界、目录长度和文件长度错误均报错。spare 字节保留在输入快照中，检查结果未包含 ECC 纠错/介质健康断言。
+
+本盘 ELF 的原始 DWARF/函数字节已绑定到 `assets/save-data-layout.json` 的 9 个锚点：`_SAVE_HEADER_DATA` 长 400，`iPlayTimeSec[10]` 占前 80 字节，`strPosition[10][32]` 从 `0x50` 开始；`GetGameDataSize` 返回 8064，对应 `SAVEDATE00..09`。`_NETWORK_MACRO_DATA` 长 4800，`strMacro[20][80]` 在 `0x000`，`iMacroByteCount[20][80]` 的双字节元素从 `0x640` 开始。目录为 `BKSCKA-20055MN`，`SAVEHEADER`、`MACRO` 和存档体分别读取。
+
+`persisted-text-history` v1 属项目格式，保存 locale、原盘身份、历史字段 ID、实际旧字节、当时可读文本及源 manifest/字码表哈希。未被旧构建选择的字段保留原 CP949；独立的 `compatibility_baseline` 为构建门禁基准。测试夹具来源另有 `controlled-test-fixture` 标记，集合成员与真实卡内有效槽分开统计。
+
+## 外部高清迁移与流式安装收据
+
+`pcsx2-source-bound-texture-port` v1记录serial/scale、原/汉化ISO身份、`textures[]`的文件名、角色、`file={size,sha256,width,height}`及原生来源。仅支持已验证的完整PSMT8带CLUT键和PSMCT32无CLUT键，DDS/PNG不能重复同一个loader key。`texture-pack-port-diff` v1保留全部输入、退役分组与原／新原生绑定。
+
+`external-hd-material-review` v1用原盘SHA与外包逐文件inventory的规范JSON SHA绑定`native_exclusions`（源SHA、成员名、视觉差异理由）。迁移清单内嵌该配方，包manifest持有其文件SHA；验证器独立重算全组分类，并核对`native_preserved_materials`与未覆盖闭包。原图／微字保留类别始终退役完整外部源组，不依赖文件名推测。
+
+`texture-bundle-install-receipt` v1为大包逐文件事务：每项记录path/target、before/after身份、相对before备份；状态为prepared/installed/rolling-back/rolled-back（普通异常可到aborted-restored或recovery-blocked）。恢复先检查完整manifest和全部路径／文件／备份，prepared/rolling-back只接受before或after两态。它与旧PNG收据并存，不改旧格式。详见[EXTERNAL_HD_PORT.md](EXTERNAL_HD_PORT.md)。
+
 ## 可选材质alpha与字面中心约束
 
 `import_artwork.py`的配方可含`palette_constraints`，元素为`{"rect":[x,y,w,h],"min_alpha":209,"max_alpha":209}`。取值为`decode_tim2`显示归一化后的0..255 alpha；只限制原CLUT候选，不创建/改动调色板。区域必须位于允许修改范围且彼此不重叠，区间中没有候选即失败。未声明时维持既有量化行为；即使原像素RGBA未改变，也必须满足显式候选约束。
@@ -81,6 +97,8 @@ Header：12字节`31 2e 33 30 00 00 00 00 42 75 69 6c`（`1.30\0\0\0\0Buil`）�
 `TEXT`/提示/描述是显示字段；`NAME`等同时作键的字段独立分类，默认禁止写。标签`<BR>`、按键符号、printf等按顺序保护。无改动提取/回填在全部179个SCR上逐字节一致。
 
 ## FONT.FNT — Verified
+
+`locales/<locale>/font-mapping.json` 是项目自定义 `persistent-font-mapping` v1：包含 `locale`、`original_iso_sha256` 与 Unicode 单字符到原有双字节字形键的 `mapping`。码本不改变 FNT 格式；它固定跨版本分配，保留已不在本次译文中的旧字。构建 manifest 嵌入该文档及规范 JSON SHA-256，验证器检查码本绑定和全部分配完全一致。缺字、重复 JSON 键/码值、非法码值、越界路径、错误 locale/原盘身份均拒绝。实际原字体成员、允许范围和保留源码码位由字体构建再次验证。
 
 在SYSTEM.RES中的payload起点`0x19fc18`，长度35550。开头u32LE=2539，之后2539条14字节记录：
 
@@ -181,3 +199,6 @@ ZIP内包含`manifest.json`与各区间before/after内容；不执行或解压�
 - 过场SOUND记录为8字节；其reader明确忽略POSITION token `0x151`。受支持ELF的七处守卫与仅针对BGM/VOICE的精确零POSITION容量省略见[听审回填](SUBTITLE_LISTENING_20261106.md)。CAPTION/OBJECT等其他块的POSITION有各自语义，不适用此省略规则。
 - VAG 的 48 字节 big-endian 头、MIH 的 64 字节 little-endian 布局、MIB 交错及末块有效长度：见 [CUTSCENE_AUDIO.md](CUTSCENE_AUDIO.md)。音频秒数不直接等同于游戏 FRAME。
 - CLUT16 的 RGB5 左移、显式 TEXA 和精确替换键：见 [HD_PALETTE_PROFILES.md](HD_PALETTE_PROFILES.md)。拒绝未知状态，不用 CLUT32 解释套入 16 位调色板。
+# 同稿高清区域配方 v1
+
+`hd-image-localization-catalogue`绑定当前locale graphics.json原字节SHA及每个区域recipe SHA。`hd-localized-artwork-guide`含原/新TIM2 SHA、原生配方SHA、译文字段、4×几何、非重叠区域RGBA RLE及可选显式HD donor。每个run为`[像素数,[R,G,B,A]]`，区域总数、顺序、长度、像素SHA必须完全闭合；guide alpha是display域，输出alpha按完整原生CLUT处理，绝不默认再乘2。外层可声明`encoding=gzip-json`与精确`decoded_size`，gzip mtime=0、单配方上限64MiB，目录绑定压缩文件全SHA。配方不是可直接安装的PNG。见[HD_LOCALIZATION.md](HD_LOCALIZATION.md)。

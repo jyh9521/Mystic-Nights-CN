@@ -2,6 +2,10 @@
 
 ## 当前运行画面修正
 
+旧存档全量复核工具为 `tools/audit_save_labels.py`；142 个房间的实际字段、固定基线旧字节、32 字节房名容量、有效卡槽与保留备份块分别检查。`save_text_history` 构建门禁独立校验 162 个旧文本/字节对；详见 [SAVE_TEXT_AUDIT.md](docs/SAVE_TEXT_AUDIT.md)。当前实际卡内另发现 20 条原文快捷语的显示问题，仍在开放清单中；房间门禁成功不代表全部持久文本都已迁移。
+
+2026-11-08 存档地名串字修正：主字码由 `locales/<locale>/font-mapping.json` 固定，普通构建不再按本次字符集重新排序；新字必须显式追加到码本。当前码本保留旧版 1433 个分配并追加“喂”，共 1434 字。镜像及可选 HD 字库必须配套重建，记忆卡不修改。原因、旧存档样本与复核步骤见 [SAVE_LABEL_COMPATIBILITY.md](docs/SAVE_LABEL_COMPATIBILITY.md)。
+
 九张截图的取样边界、按钮 UV、同图异名漏译及尚待 GS 转储/字幕听审的边界见 [RUNTIME_IMAGE_FEEDBACK.md](docs/RUNTIME_IMAGE_FEEDBACK.md)。当前为 195 张 TIM2／365 成员／512 实装图字字段，HD 图字 15 张及主字库 8 页；下方 e97f 的 191／359／505／11 为历史数字。高清 ASCII 与字形留白取样修正见 [HD_FONT_SAMPLING.md](docs/HD_FONT_SAMPLING.md)。
 
 即时演算字幕仅通过显式 `--subtitle-catalog locales/zh-CN/subtitles.json` 启用；普通构建不隐式启用。当前目录含玩家听审回填的10条字幕（5场景；C012称呼为有来源的情境推断），不是全部47场景完成。完整接口、拒绝草稿、独立验证/回滚与听审网页重建见 [CUTSCENE_SUBTITLES.md](docs/CUTSCENE_SUBTITLES.md)、[CUTSCENE_AUDIO.md](docs/CUTSCENE_AUDIO.md)、[听审回填](docs/SUBTITLE_LISTENING_20261106.md)。
@@ -35,7 +39,7 @@ python -X utf8 tools/verify_runtime_patches.py --original "[full2]미스틱 나�
 
 `full-text` 要求全部非空正文有译文：2176 条逻辑正文（含 142 个场景房间显示名）、2 条原始空白；文档镜像展开后 2268 槽，加 38 个补充 ELF 槽，共 2306。113 个道具名称的 698 处静态引用原子回填。270 条网络设置、完整服务协议和网络记忆卡标题同步构建。
 
-主字库 1433 字形；保留文本保护 379 码位，从 2065 个候选分配。主字形采用 4 倍栅格、正面积 BOX 缩小与覆盖阈值，原 metrics、CLUT 和 ASCII 不变。PF 是独立字体域。此静态保护不证明所有动态输入均已验收。
+主字库 1434 字形；保留文本保护 379 码位，从 2065 个候选分配。主字形采用 4 倍栅格、正面积 BOX 缩小与覆盖阈值，原 metrics、CLUT 和 ASCII 不变。PF 是独立字体域。此静态保护不证明所有动态输入均已验收。
 
 图像采用与原文字节绑定的已重绘像素差分。原盘1140张唯一TIM2、2634个物理成员均有审查分类；505个可翻译文字项写入191张贴图、359个物理成员，另按意见恢复2张原图，保留2个D.I.A标识及模糊微字。`assets/graphics-source-review.json`的全盘闭包防止再次遗漏同名、调色及`_C`变体。NETGUI/BG.RGB的1个标题使用独立RGB24差分。旧方块覆盖方案不参与构建。`--release`仍关闭，完整流程和游戏内美术由玩家验收后再发布。
 
@@ -103,6 +107,8 @@ python -X utf8 tools/inspect_graphics_text.py --iso "原版.iso" --preview-only 
 本地交付另附`VERIFICATION.txt`，保存原样命令、输入、stdout/stderr、退出码和回滚结果。按2026-11-06当前定稿重建后，仅保留原盘和最新测试ISO两份镜像；旧PoC/合成夹具/回滚镜像及重复提取、预览输出清理。当前画稿、依赖、真实安装撤销收据保留，旧技术记录与可逆差分压缩归档，详见[BUILD_STORAGE.md](docs/BUILD_STORAGE.md)。不向Git提交完整游戏文件或原始贴图。
 
 ## 可选高清显示
+
+外部`20055_HD_Textures`先用`tools/port_texture_pack.py`产生经过来源／材质筛选的基包，再用`tools/build_hd_localization.py`在高清底图上绘制全部195个中文TIM2源。此前15高清＋180原生回退仅为历史基线，不是用户要求的最终文字交付。现行同稿母稿、完整CLUT、实际PNG重建、安装与独立回滚见[HD_LOCALIZATION.md](docs/HD_LOCALIZATION.md)；基包来源见[EXTERNAL_HD_PORT.md](docs/EXTERNAL_HD_PORT.md)。
 
 原生 ISO 与可选 PCSX2 高清包分开。主字库从锁定轮廓重新栅格 4×；当前11张图字配方中，8张意见涉及的菜单/门板采用新完整构图，不复用被否定的字稿。两种包的源绑定重建、真实 Textures 目录安装、独立回滚及运行时边界见 [HD_TEXTURES.md](docs/HD_TEXTURES.md)。
 

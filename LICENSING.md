@@ -8,6 +8,8 @@
 
 ## 上游研究
 
+PS2 记忆卡只读解析参考 Ross Ridge 为 mymc 记录的文件系统研究，锁定 [PCSX2 v2.9.155 保存的格式说明](https://github.com/PCSX2/pcsx2/blob/v2.9.155/pcsx2/Reference/PS2-MemoryCardFileSystem.htm)。本项目依据公开结构定义独立实现解析器，未复制 PCSX2 或 mymc 解析源码；本地参考文档、提取的原 ELF 和存档快照仅留在被 Git 忽略的 `build/`，未将其许可改标为本项目 MIT。原始卡镜像、账号数据及完整游戏资产均未加入源文件交付。
+
 | 项目 | 作者 | 参考版本 | 使用方式 |
 |---|---|---|---|
 | [Mystic Nights Translation](https://github.com/jeremydecola/Mystic-Nights-Translation) | Jeremy DeCola 及其翻译协作者 | `d58734cccf29b702330d131ea981de45512d3b76` | 参考资源定位、原英对照、道具关联及文档分页陷阱；不把完整英文资源作为构建输入 |
@@ -30,8 +32,12 @@
 
 ## 游戏资源
 
+### 本地外部高清包适配
+
+2026-11-07玩家指定的`20055_HD_Textures`含9,207 DDS；作者、具体发布版本和再分发许可未判定。适配工具独立编写，不把外部素材标为MIT或本项目原创；完整输入、兼容包和纹理仅留在被Git忽略的build及本地安装目录。本次没有将完整DDS/PNG或ISO提交仓库／公开发布。逐文件来源、绑定与保留边界见[EXTERNAL_HD_PORT.md](docs/EXTERNAL_HD_PORT.md)。
+
 《Mystic Nights》原游戏由 N-Log Soft 开发、Sony Computer Entertainment Korea 发行。ISO、ELF、RES、视频、音频、模型及原字体不作为本项目自有内容授权。原始/测试镜像和提取目录只保存在被 Git 忽略的本地区域；PCSX2、BIOS、配置和存档也不加入仓库。
 
 ### 可选高清显示研究
 
-PSMT8 地址/hash/精确 CLUT 文件名及 PNG 原始 alpha 行为依据 PCSX2 **v2.9.155** 的 `GSTables.cpp`、`GSTextureCache.cpp`、`GSTextureReplacements.cpp`、`GSXXH.cpp` 公开接口独立实现。未提交或复制 GPL 模拟器源文件。可选 `xxhash==3.6.0` 的 Python 包采用 BSD-2-Clause，底层 xxHash 为 BSD-2-Clause；通过固定依赖安装，不捆绑二进制。高清包含本地源素材的未改像素，不提交完整包或纹理；菜单配方只提交自创中文字形与源绑定差分，字体许可与原资产边界不改变。
+PSMT8 地址/hash/精确 CLUT 文件名及 PNG 原始 alpha 行为依据 PCSX2 **v2.9.155** 的 `GSTables.cpp`、`GSTextureCache.cpp`、`GSTextureReplacements.cpp`、`GSXXH.cpp` 公开接口独立实现。未提交或复制 GPL 模拟器源文件。可选 `xxhash==3.6.0` 的 Python 包采用 BSD-2-Clause，底层 xxHash 为 BSD-2-Clause；通过固定依赖安装，不捆绑二进制。NumPy 2.5.1用于可选高清采样计算；本机发行包License-Expression为 `BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0`，相关组件许可随依赖保留，不捆绑二进制。高清包含本地源素材的未改像素，不提交完整包或纹理；高清同稿只保存受源绑定的编辑区域差分/细节配方，字体许可与原资产边界不改变。见[HD_LOCALIZATION.md](docs/HD_LOCALIZATION.md)。

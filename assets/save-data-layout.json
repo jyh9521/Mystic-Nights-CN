@@ -1,0 +1,108 @@
+{
+  "format": "mystic-nights-save-data-layout",
+  "version": 1,
+  "original_iso_sha256": "4eacce4ea467ade6ac04f7006c216d8ba6504661bc0e3d11ac990eed7e379c3b",
+  "original_elf_sha256": "a8662cb99c7dd8abc66c6766d27e0fc15ff83fb3a04d2837001b87f88cf899c4",
+  "directory": "BKSCKA-20055MN",
+  "header": {
+    "filename": "SAVEHEADER",
+    "size": 400,
+    "slots": 10,
+    "time_offset": 0,
+    "time_stride": 8,
+    "position_offset": 80,
+    "position_capacity": 32
+  },
+  "main_save": {
+    "filename_pattern": "SAVEDATE{index:02d}",
+    "size": 8064,
+    "empty_payload": "all-zero"
+  },
+  "macro": {
+    "filename": "MACRO",
+    "size": 4800,
+    "count": 20,
+    "capacity": 80,
+    "string_offset": 0,
+    "byte_counts_offset": 1600,
+    "byte_count_width": 2,
+    "default_field_ids": [
+      "SCKA_200.55@0015be30",
+      "SCKA_200.55@0015be50",
+      "SCKA_200.55@0015be70",
+      "SCKA_200.55@0015be90",
+      "SCKA_200.55@0015beb0",
+      "SCKA_200.55@0015bed0",
+      "SCKA_200.55@0015bf00",
+      "SCKA_200.55@0015bf20",
+      "SCKA_200.55@0015bf40",
+      "SCKA_200.55@0015bf70",
+      "SCKA_200.55@0015bf90",
+      "SCKA_200.55@0015bfb0",
+      "SCKA_200.55@0015bfd0",
+      "SCKA_200.55@0015bff0",
+      "SCKA_200.55@0015c010",
+      "SCKA_200.55@0015c030",
+      "SCKA_200.55@0015c050",
+      "SCKA_200.55@0015c080",
+      "SCKA_200.55@0015c0b0",
+      "SCKA_200.55@0015c0e0"
+    ]
+  },
+  "anchors": [
+    {
+      "name": "_SAVE_HEADER_DATA",
+      "offset": 2213984,
+      "expected_hex": "26000000130012001fd60b00b6009001000038005f534156455f4845414445525f4441544100"
+    },
+    {
+      "name": "iPlayTimeSec",
+      "offset": 2214022,
+      "expected_hex": "2b0000000d001200f1d50b00720056d90b0023000600040000000007380069506c617954696d6553656300"
+    },
+    {
+      "name": "strPosition",
+      "offset": 2214065,
+      "expected_hex": "2a0000000d0012001bd60b0072006ee20b00230006000450000000073800737472506f736974696f6e00"
+    },
+    {
+      "name": "_NETWORK_MACRO_DATA",
+      "offset": 2224967,
+      "expected_hex": "280000001300120008010c00b600c012000038005f4e4554574f524b5f4d4143524f5f4441544100"
+    },
+    {
+      "name": "strMacro",
+      "offset": 2225007,
+      "expected_hex": "270000000d001200d6000c00720079010c002300060004000000000738007374724d6163726f00"
+    },
+    {
+      "name": "iMacroByteCount",
+      "offset": 2225046,
+      "expected_hex": "2e0000000d00120004010c0072007b030c00230006000440060000073800694d6163726f42797465436f756e7400"
+    },
+    {
+      "name": "GetGameDataSize",
+      "offset": 441568,
+      "address": 1490016,
+      "expected_hex": "0800e003801f0224"
+    },
+    {
+      "name": "GetHeaderDataSize",
+      "offset": 438544,
+      "address": 1486992,
+      "expected_hex": "0800e00390010224"
+    },
+    {
+      "name": "GetNetMacroDataSize",
+      "offset": 437504,
+      "address": 1485952,
+      "expected_hex": "0800e003c0120224"
+    }
+  ],
+  "evidence": {
+    "format": "embedded DWARF1 structure/member/array descriptions and exact size-return functions; no game execution",
+    "header": "iPlayTimeSec[10] occupies 80 bytes; strPosition[10][32] starts at 0x50",
+    "macro": "strMacro[20][80] starts at 0; iMacroByteCount[20][80] starts at 0x640",
+    "filesystem_reference": "https://github.com/PCSX2/pcsx2/blob/v2.9.155/pcsx2/Reference/PS2-MemoryCardFileSystem.htm"
+  }
+}

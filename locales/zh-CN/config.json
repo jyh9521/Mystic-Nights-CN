@@ -2,6 +2,8 @@
   "locale": "zh-CN",
   "font_spec": "assets/font-source.json",
   "font_pixel_size": 12,
+  "font_mapping": "font-mapping.json",
+  "save_text_history": "save-text-history.json",
   "font_allowed_codes": {
     "first": 42145,
     "last": 51454

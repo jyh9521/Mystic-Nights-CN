@@ -1,10 +1,18 @@
 # 技术说明
 
+## 外部高清材质兼容包
+
+2026-11-07新增源绑定整组分类：核对全部1,140 TIM2／2,634引用，7,754未改材质保留原DDS；基包的原图字／字体捕获组先整体退役，再由当前字体与实际同稿高清图字取得所有权。现行流程恢复完整CLUT，并把4组共享旧索引正确分裂为新键，不再保留180张原生文字回退。见[HD_LOCALIZATION.md](docs/HD_LOCALIZATION.md)；PSMCT32的8个匹配键和旧兼容基线见[EXTERNAL_HD_PORT.md](docs/EXTERNAL_HD_PORT.md)。
+
 ## 当前图片修订
 
 最新e97f意见重做8张完整汉化构图，采用新字稿/完整物理印字面和原CLUT候选alpha约束，包含3个淡色实验室重复铭文字段。源绑定数据、字号/中心、原几何保护和证据等级见 [IMAGE_FEEDBACK_E97F.md](docs/IMAGE_FEEDBACK_E97F.md)。下文此前字稿恢复和局部修床为历史方法，不代表当前8张的实现。
 
 ## 证据和边界
+
+2026-11-08 后续 **Verified offline**：已从在用目录/FAT 确认本地本作 `SAVEHEADER` 为 400 字节、10 槽；同一个旧地名的另一字节命中在保留备份块。142 个实装 ALIAS 与固定旧字节回放全部通过，原位图/CLUT/FNT 与高清页回读也通过；宏文件中 20 条原 CP949 默认值仍有显示风险。400/8064/4800 三种结构/返回大小与 9 个原 ELF 锚点已落入 `assets/save-data-layout.json`，具体类型与复核结果见 [SAVE_TEXT_AUDIT.md](docs/SAVE_TEXT_AUDIT.md)。
+
+2026-11-08 **Verified offline**：玩家截图中的“敬换保算客”与只读记忆卡样本 `b7dab7a7b0e6bbcbb4cf` 完全对应；同一字节在前版 1433 字码表中为“数据保管室”。随后新增“喂”时按 Unicode 重新排序分配，导致 1108 个既有字符换码。修复复用 `allocate_codes(existing_mapping=...)`，将旧 1433 分配固定为存档 ABI，新字显式追加，普通构建拒绝未入码本的新字；没有修改保存/读取代码或记忆卡。原生/HD 字库仍需同步重建。证据与运行复查边界见 [SAVE_LABEL_COMPATIBILITY.md](docs/SAVE_LABEL_COMPATIBILITY.md)。
 
 基线为韩版PS2 SCKA-20055，完整身份见`assets/game-version.json`。下述**Verified**指文件/指令静态验证，不自动代表游戏内行为已经验收。PoC已有菜单中文反馈；工具没有启动游戏，全文版测试见`docs/TESTING.md`。
 
@@ -28,7 +36,7 @@ PF结构、原机器字节锚点和映射方案见`docs/NETWORK_FONT.md`；图�
 
 `RenderString` 原 `0x155EB0..0x155F40` 的 144 字节 lookahead 识别 ASCII 字母、数字和部分标点，高位双字节路径直接允许折行。它不识别映射后的中文句号，是孤立句号换到下一行的直接静态原因。新块就地解码下一字码，保留 ASCII 单词规则，并查询 locale 提供的禁行首集合。当前 22 个实际码值加终止项共 46 字节，放在 `SCKA_200.55@001522a0` 已译 C 字符串第一个 NUL 后的对齐余量；原文哈希、容量、空余量、144 字节锚点均强校验。既有缓冲、查找记录、字宽、控制码、ELF 段及文件大小不变。验证器执行标准标量 MIPS 的有界指令夹具，不启动游戏；屏幕边缘、滚动与停顿由玩家验收。
 
-正文原生位图不是 JPEG。原 4 倍 LANCZOS 缩小会留下低覆盖边缘采样；现在采用正面积 BOX 和 24/224 覆盖阈值。统一基线，保持 12ppem、13 像素可见字格、全部 FNT metrics 和原 CLUT。修改版验证从锁定字体独立生成 1433 字形，逐字节对照八页实际 ISO 图集；小分辨率本身及模拟器滤波的观感仍需玩家复查。
+正文原生位图不是 JPEG。原 4 倍 LANCZOS 缩小会留下低覆盖边缘采样；现在采用正面积 BOX 和 24/224 覆盖阈值。统一基线，保持 12ppem、13 像素可见字格、全部 FNT metrics 和原 CLUT。修改版验证从锁定字体独立生成 1434 字形，逐字节对照八页实际 ISO 图集；小分辨率本身及模拟器滤波的观感仍需玩家复查。
 
 ## 场景 ALIAS 与图像变体 — Verified / High-confidence deduction
 
@@ -140,3 +148,6 @@ python -X utf8 tools/inspect_menu_layout.py --iso "[full2]미스틱 나이츠(K)
 本次已核实实际 `RenderLogo` 和 `RenderTexture` UV：START `[2,226,194,30]`、胶囊蓝/橙中心 X57/166，人物中心 Y110.5+30i。旧布局错误、原始暗影、同名扫描漏项及保护样本见 [RUNTIME_IMAGE_FEEDBACK.md](docs/RUNTIME_IMAGE_FEEDBACK.md)。HD 字库实际取样框和 CLUT16 显式 TEXA 分别见 [HD_FONT_SAMPLING.md](docs/HD_FONT_SAMPLING.md)、[HD_PALETTE_PROFILES.md](docs/HD_PALETTE_PROFILES.md)。
 
 原生过场已有未完成 CAPTION 读取脚手架，但缺执行/绘制；可选同尺寸脚本编译和守卫式绘制钩子的源锚点、回放边界及草稿门控见 [CUTSCENE_SUBTITLES.md](docs/CUTSCENE_SUBTITLES.md)。最新听审回填及C005容量守卫见[本次记录](docs/SUBTITLE_LISTENING_20261106.md)：显式构建5场景10条字幕，实际同步尚待玩家检查。
+# 高清图字完整调色板与精确采样
+
+`hd_palette_variants.py`独立恢复捕获文件名中的完整CLUT，CLUT16按真实1024B hash验证搜索到的TEXA候选，不能从旧图已用颜色拟合调色板；共享旧索引在汉化后可分裂。`hd_image_localization.py`将实际高分字稿投影到有界RGBA单元，16样本和严格等于当前原生汉化值×16，编辑区外HD像素保持。该合同不等于双线性/GS实际运行验收。异版英文UI必须提供显式来源映射而非只按palette配对。详见[HD_LOCALIZATION.md](docs/HD_LOCALIZATION.md)。

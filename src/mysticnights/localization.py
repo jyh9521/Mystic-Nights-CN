@@ -83,9 +83,13 @@ def retained_codes(image, elf_recipe: dict) -> set[int]:
 
 def localized_resources(image, catalogue: dict, config: dict, font_spec: dict,
                         font_path: Path, elf_recipe: dict, *, version: dict | None = None,
-                        name_targets=None, plaintext_replacements=None, additional_font_texts=()):
+                        name_targets=None, plaintext_replacements=None, additional_font_texts=(),
+                        existing_mapping=None):
     """Build equal-sized replacement payloads; do not write any disc files."""
     additional_font_texts = tuple(additional_font_texts)
+    if config.get("font_mapping") and existing_mapping is None:
+        from .font import FontError
+        raise FontError("Configured persistent font mapping was not supplied")
     entries = catalogue["entries"]
     for row in entries:
         validate_text(row["target"], row.get("text_type", ""), config.get("punctuation", {}))
@@ -116,10 +120,13 @@ def localized_resources(image, catalogue: dict, config: dict, font_spec: dict,
     font_texts = [row["target"] for row in entries] + list((name_targets or {}).values())
     font_texts += [row["target"] for row in (plaintext_replacements or {}).values()]
     font_texts += list(additional_font_texts)
+    if existing_mapping is not None:
+        from .font_mapping import require_mapping_coverage
+        require_mapping_coverage(font_texts, existing_mapping)
     font = build_font(fnt, textures, font_texts, font_path,
                       font_spec["sha256"], pixel_size=config["font_pixel_size"],
                       forbidden_codes=protected, allowed_codes=allowed,
-                      raster_policy=config.get("font_raster"))
+                      raster_policy=config.get("font_raster"), existing_mapping=existing_mapping)
     encode = lambda text: encode_text(text, font.mapping)
     for row in entries:
         if decode_text(encode(row["target"]), font.mapping) != row["target"]:
