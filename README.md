@@ -34,3 +34,8 @@ python -X utf8 tools/build_locale.py --iso "原版游戏.iso" --locale zh-CN
 感谢 **Jeremy DeCola** 的 [Mystic Nights 英文化项目](https://github.com/jeremydecola/Mystic-Nights-Translation) 提供资源定位与关联关系研究，以及 Noto 字体项目。
 
 自编工具采用 MIT，原创译文采用 CC BY-SA 4.0；原游戏和第三方内容各归其权利人所有。详见 [LICENSING.md](LICENSING.md)。
+
+
+## 维护规范
+
+本项目已接入汉化基准 **2.1**；本次仅更新工程文档，不改变上述补丁版本、发布内容或验证状态。维护前读取 [AGENTS](AGENTS.md) 与[迁移说明](docs/MIGRATION.md)，再按任务查阅[工程规范](docs/LOCALIZATION_STANDARD.md)、[验收标准](docs/ACCEPTANCE.md)、[README写作规范](docs/README_STANDARD.md)和[中文风格](locales/zh-CN/STYLE.md)。

@@ -1,5 +1,7 @@
 # 文件格式
 
+> 新增格式记录按[研究与格式规范](RESEARCH_STANDARD.md)补齐边界、偏移基准和往返证据；以下项目专属格式与历史结论保留。
+
 ## PS2 卡只读目录与持久显示字段 — Verified offline
 
 只读实现 `ps2_memory_card.py` 根据 [Ross Ridge/mymc 格式研究（PCSX2 v2.9.155 保留版）](https://github.com/PCSX2/pcsx2/blob/v2.9.155/pcsx2/Reference/PS2-MemoryCardFileSystem.htm) 独立编写。使用 superblock 几何、双重间接 FAT 和 512 字节目录项区分在用文件、删除项和保留备份块；数据＋spare 镜像与纯数据镜像分别按长度验证，循环/交叉链、越界、目录长度和文件长度错误均报错。spare 字节保留在输入快照中，检查结果未包含 ECC 纠错/介质健康断言。

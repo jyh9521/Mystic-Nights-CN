@@ -1,5 +1,7 @@
 # 构建《诡秘之夜》汉化测试版
 
+> 共享构建要求见[构建规范](docs/BUILD_STANDARD.md)、[安装与恢复](docs/INSTALLATION_STANDARD.md)和[验收标准](docs/ACCEPTANCE.md)。本页保留本作实际输入、命令与历史结果；规范迁移未重建游戏产物。
+
 ## 当前运行画面修正
 
 旧存档全量复核工具为 `tools/audit_save_labels.py`；142 个房间的实际字段、固定基线旧字节、32 字节房名容量、有效卡槽与保留备份块分别检查。`save_text_history` 构建门禁独立校验 162 个旧文本/字节对；详见 [SAVE_TEXT_AUDIT.md](docs/SAVE_TEXT_AUDIT.md)。当前实际卡内另发现 20 条原文快捷语的显示问题，仍在开放清单中；房间门禁成功不代表全部持久文本都已迁移。
