@@ -1,53 +1,43 @@
 # Translation Workflow Standard
 
-Use [the data contract](DATA_CONTRACT.md) for fields and states, and [acceptance](ACCEPTANCE.md) for completion claims.
-Language-specific decisions live under `locales/<locale>/`; the included [Chinese style](../locales/zh-CN/STYLE.md) is a personal policy, not generic engine behavior.
-
-Actual catalogs, terminology and project constraints remain in [TRANSLATING](../TRANSLATING.md). This workflow does not replace them.
+Use [DATA_CONTRACT.md](DATA_CONTRACT.md) for catalog fields and invariants, and [ACCEPTANCE.md](ACCEPTANCE.md) for completion claims. Language-specific rules live under `locales/<locale>/` (the maintainer's Chinese punctuation preference in [locales/zh-CN/STYLE.md](../locales/zh-CN/STYLE.md) is locale-specific, not generic engine behavior). Concrete catalogs, terminology, and project constraints live in [TRANSLATING.md](../TRANSLATING.md).
 
 ## Translator workflow
 
-1. Confirm the source revision and resource ID. Inspect scene, speaker and UI context where available.
-2. Classify `text_role` by content: story, dialogue or other. Leave uncertain classification `unknown` pending review.
-3. Consult the locale glossary and style guide; preserve characterization, intent, ambiguity and register.
-4. Translate only display text. Preserve protected commands, placeholders, identifiers and meaningful whitespace.
-5. Set an explicit disposition for deliberately empty or unchanged text, with reason.
-6. Run contract and game-adapter checks; resolve errors and review warnings.
-7. Have the text reviewed against the current source and context; record its source fingerprint.
-8. Inspect the actual game presentation and link runtime evidence separately.
+1. Confirm the source revision and resource ID, inspecting scene, speaker, and UI context where available.
+2. Classify `text_role` by content (`story`, `dialogue`, or `other`); leave uncertain entries `unknown` until reviewed.
+3. Follow the locale glossary and style guide while preserving character voice, intent, ambiguity, and register.
+4. Translate display text only—preserve control codes, placeholders, internal identifiers, and meaningful whitespace.
+5. Record an explicit disposition and reason for intentionally empty or unchanged strings.
+6. Run contract and game-adapter validators, resolving errors and reviewing warnings.
+7. Review translations against the current source and context, recording the reviewed source fingerprint.
+8. Inspect actual in-game presentation and link runtime evidence separately.
 
-An automated or machine-translated draft must remain a draft until reviewed. Record unresolved meaning instead of inventing a speaker or interpretation.
-Review all included content before a complete-scope claim, not just prominent narrative strings.
-Resolve technical limits by an approved wording/layout/engine solution. Removing meaning, hiding text or marking entries excluded merely to improve validation or coverage is not an accepted translation fix.
+Keep automated or machine-translated drafts marked `draft` until reviewed, and document unresolved ambiguities rather than inventing a speaker or meaning. Review all included content—not just headline dialogue—before claiming scope completion. Solve technical limits through approved wording, layout, or engine fixes; never drop meaning, hide strings, or mark entries excluded merely to pass validation.
 
-## Locale package
+## Locale package contents
 
-Keep translations, glossary, style and locale configuration together. Define:
+Keep translations, glossary, style guide, and locale config together, documenting:
 
-- terminology, name transliteration, character voice and treatment of honorifics/profanity;
-- punctuation, quotation marks, numerals, spacing, units and line-breaking conventions;
-- required font/style, runtime encoding adapter, fallback policy and subtitle limits;
-- handling of proper names, player-generated text and intentionally retained originals.
+- terminology, name transliteration, character voice, and handling of honorifics/profanity;
+- punctuation, quotation marks, numerals, spacing, units, and line-breaking rules;
+- required fonts, runtime encoding adapter, fallback policy, and subtitle limits;
+- handling of proper names, player-generated text, and intentionally retained originals.
 
-The glossary should identify concept/context, preferred translation, forbidden variants and source of the decision.
-Do not merge identical source words when their contexts differ. Keep verified mirrored strings synchronized from one source.
-Adding a locale should normally add data/configuration, not rewrite generic tools.
+Glossary entries should specify concept/context, preferred translation, disallowed variants, and decision rationale. Keep distinct meanings separate even when source words match, and generate verified mirrored strings from a single source. Adding a new locale should add data/config rather than rewriting generic tools.
 
 ## Technical review checklist
 
-- Token multiplicity, type, syntax and allowed reordering match the engine grammar.
-- Escapes, tags, line breaks and null terminators remain valid.
-- Encoded length includes the correct terminator/header/padding rules.
-- Actual font metrics satisfy layout limits; byte fit alone is insufficient.
-- Required static, fallback and dynamic glyphs are covered under [asset rules](ASSET_LOCALIZATION.md).
-- UI text, save identifiers, voice events, script keys and network strings are distinguished.
-- Source/context changes invalidate review and affected runtime tests.
+- Token count, type, syntax, and allowed reordering match engine grammar.
+- Escapes, tags, line breaks, and null terminators remain valid.
+- Encoded byte length respects terminator, header, and padding rules.
+- Actual font metrics fit layout bounds (byte length alone is insufficient).
+- Static, fallback, and dynamic glyph coverage satisfies [ASSET_LOCALIZATION.md](ASSET_LOCALIZATION.md).
+- UI text, save keys, voice events, script identifiers, and network strings stay properly separated.
+- Source or context changes invalidate prior review and affected runtime tests.
 
-Normalization is an explicit project decision with a verified form and rationale; never normalize machine syntax blindly.
-Use natural wrapping when supported. Manual breaks require verified layout/timing needs and locale rules.
-For subtitles, text and timing remain independently editable. For images, preserve editable artwork and comparison evidence.
+Treat Unicode normalization as an explicit, verified project choice—never normalize machine syntax blindly. Prefer natural wrapping where the engine supports it; manual line breaks require verified layout/timing reasons. Keep subtitle text and timing independently editable, and retain editable sources plus comparison media for localized artwork.
 
-## Review result
+## Review records
 
-Record string IDs, source revision, reviewer, terminology/context decisions and remaining questions.
-Report translation, review and runtime coverage independently. A successful catalog lint is not a linguistic or game-display approval.
+Record string IDs, source revision, reviewer, terminology/context decisions, and open questions. Report translation, review, and runtime coverage independently—a clean catalog lint never substitutes for linguistic or in-game display approval.

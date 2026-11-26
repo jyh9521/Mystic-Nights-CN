@@ -1,66 +1,58 @@
-# 2026-11-06：原声听审回填
+# 2026-11-06：过场原声听审回填
 
-## 文本结论
+## 听审与修订结论
 
-玩家听审后指定三处修订，其他六条原候选认可；C012的称呼由项目结合上下文消歧，详见[C012来源](C012_REFERENCE.md)。九条译文为玩家确认；C012“简！”是明确标注的高置信情境推断，`source_transcript`和`user_heard`仍为`신!`，没有将`제인!`伪装成确定的原声逐字稿。
+玩家听审后确认 6 条原候选译文并指定 3 处修订；C012 称呼由项目结合上下文消歧为“简！”（详见 [C012_REFERENCE.md](C012_REFERENCE.md)，`source_transcript` 与 `user_heard` 原样保留 `신!`）。
 
-| 场景/VOICE | 起始FRAME | 译文修订 | 结束FRAME（不含） |
+修订的四条字幕：
+
+| 场景 / VOICE | 起始 FRAME | 译文 | 结束 FRAME（不含） |
 |---|---:|---|---:|
-| C005 / 001_002 | 980 | 这里是……呃啊…… | 1325 |
-| C012 / 007_001 | 380 | 简！ | 524 |
-| C021 / 016_001 | 335 | 呃啊 | 410 |
-| C027 / 021_003 | 1405 | 啊！ | 1472 |
+| `C005 / 001_002` | `980` | 这里是……呃啊…… | `1325` |
+| `C012 / 007_001` | `380` | 简！ | `524` |
+| `C021 / 016_001` | `335` | 呃啊 | `410` |
+| `C027 / 021_003` | `1405` | 啊！ | `1472` |
 
-其余保留六条的区间为：C005/001_001 `[720,864)`、001_003 `[1405,1563)`；C008/003_001 `[960,1105)`；C021/016_002 `[410,536)`；C027/021_001 `[210,270)`、021_002 `[270,416)`。原VOICE节点、源VAG/WAV和原相机身份逐项绑定。
+其余保留的六条区间：`C005/001_001` `[720, 864)`、`001_003` `[1405, 1563)`；`C008/003_001` `[960, 1105)`；`C021/016_002` `[410, 536)`；`C027/021_001` `[210, 270)`、`021_002` `[270, 416)`。每条均绑定原 VOICE 节点、源 VAG/WAV 与原相机身份。
 
-## 时间轴：源证据与待验收分开
+## 时间轴推算与待验收边界
 
-**Verified offline：** InitGraph在`0x1276C8..0x1276D8`向SetGsCrt传入`interlace=1, mode=2, ffmd=1`；Flip经过`0x127638 → 0x101198 → 0x103EF0`等待INTC_STAT的VBLANK_S；原过场每次循环执行一次Update/Render/Flip，Update在`0x139234..0x139248`将FRAME加一。VOICE通过原声音调用播放，字幕不替换原音频。
-
-**High-confidence deduction / authored timing：** 以NTSC名义`60000/1001`帧/秒换算解码PCM长度，不称为实测常数。结束帧采用精确分数运算：
+- **静态同步链（Verified offline）**：`InitGraph`（`0x1276C8..0x1276D8`）向 `SetGsCrt` 传入 `interlace=1, mode=2, ffmd=1`；`Flip` 经 `0x127638 → 0x101198 → 0x103EF0` 等待 `INTC_STAT` 的 `VBLANK_S`；每次过场循环执行一次 `Update`/`Render`/`Flip`，`Update` 在 `0x139234..0x139248` 将 `FRAME` 加一。
+- **推算结束帧（High-confidence deduction）**：按 NTSC 名义帧率 `60000/1001` fps 以精确分数换算解码 PCM 时长：
 
 ```text
 min(start + ceil(PCM_samples * 60000 / (sample_rate * 1001)),
     next_voice_frame, next_OUT_fade_frame, camera_frames - 1)
 ```
 
-十条均不重叠。四处由下一VOICE/OUT淡出裁界；波形能量诊断支持尾部已有余量，但它不证明语义边界。玩家未提供结束帧，也未验收新引擎的实际延时，故`timing_review.runtime_sync_verified=false`。完整只读源锚点与分数复算在本地`build/subtitle-listening-20261106/timing/`。
+十条字幕互不重叠（其中四处由下一 VOICE 或 OUT 淡出裁界）。由于结束帧尚未在实机画面核对，`timing_review.runtime_sync_verified = false`，需玩家实机确认音画同步。本地完整分数复算见 `build/subtitle-listening-20261106/timing/`。
 
-## C005固定槽容量
+## C005 固定槽容量与零 POSITION 省略守卫
 
-实际十条编译首次遇到C005：原SCR容量890字节，完整字幕候选953字节。未截短玩家文字，未扩展RES、移动LBA或合并原生CRLF命令。
+十条字幕编译时，C005 完整候选达 953 字节，超出原 `C005.SCR` 的 890 字节容量。为避免截断台词或移动 LBA，核查了原 `ReadCutsceneSound`：
 
-**Verified offline：** 原`ReadCutsceneSound`将POSITION（token `0x151`）直接分派至下一个GetToken。实际分支回放没有内存写入；SOUND_COUNT按8字节分配的记录只有code/type/argument，无坐标向量，BGM/VOICE播放也不读取坐标。这是明确忽略命令，不是猜测“默认坐标为零”。
+- **Verified offline**：`ReadCutsceneSound` 遇到 `POSITION`（token `0x151`）时直接跳转至下一个 `GetToken`，无任何内存写入；`SOUND_COUNT` 按 8 字节分配的记录仅含 `code/type/argument`，无坐标字段，BGM/VOICE 播放亦不读取坐标。
+- **严格守卫（`inspect_sound_position_elision`）**：校验完整原 ELF 大小、SHA-256 及 7 处字节锚点（`0x13C128`、`0x13C198`、`0x24D808`、`0x13ADB0`、`0x13AEC8`、`0x13BB20`、`0x138DF0`，期望字节见 `SOUND_POSITION_ANCHORS`）。
+- **精确适用范围**：仅在容量不足时、针对 `SOUND` 块中明确唯一的 `BGM`/`VOICE` 类型，省略逐字为 `POSITION 0 0 0` 的行。C005 共省略 4 行（每行 16 字节）：`953 - 64 = 889`，末补 1 空格至 890 字节；其余场景不删任何原命令。独立回读先还原省略行，再逐项校验所有原命令与参数完全一致（`original_tokens_retained = false`，`original_semantics_retained = true`）。
 
-`inspect_sound_position_elision`对完整原ELF大小、SHA-256及七处独立字节锚点验证。锚点覆盖`0x13C128`、`0x13C198`、`0x24D808`、`0x13ADB0`、`0x13AEC8`、`0x13BB20`、`0x138DF0`；期望字节在通用模块的`SOUND_POSITION_ANCHORS`，适用原ELF身份见[CUTSCENE_SUBTITLES.md](CUTSCENE_SUBTITLES.md)。
+## 交付范围与离线构建验证
 
-只在容量不足时、只在原SOUND块、明确且唯一的BGM/VOICE类型、唯一且逐字为`POSITION 0 0 0`的行才省略。C005共四行，每行16字节：`953 - 64 = 889`，末尾补一个空格至890。其余场景原命令不删。报告逐条记录原节点序号/帧/NAME/命令位置和token；独立回读先恢复明确省略行，再要求所有原命令及参数逐项相同。`original_tokens_retained=false`据实记录，`original_semantics_retained=true`由此有界证明；未知版本、非零位置、EFFECT、重复/歧义命令仍保留或报容量错误。
+正式字幕目录位于 `locales/zh-CN/subtitles.json`（审查与原始意见见 `locales/zh-CN/subtitle-listening-review.json`）。本版覆盖 **5 个场景、10 条明确 VOICE**，其余 42 个空场景保持 `all_speech_transcribed = false`；普通无参数构建仍不启用字幕，需显式传 `--subtitle-catalog locales/zh-CN/subtitles.json`。
 
-## 交付口径
+- **源码归档提交**：`a25c8878eb92b3d75204a6b60f86b6813db08106`
+- **字幕版测试 ISO**：`build/full-text/Mystic-Nights-zh-CN-full-text.iso`（`1,696,530,432` 字节，SHA-256 `a86d77a444740520536e1121f82c2533ea91bc11c66887d29e1b26dadf51d9e9`）
 
-正式数据在`locales/zh-CN/subtitles.json`；审查范围与原始意见在`locales/zh-CN/subtitle-listening-review.json`。历史ASR数组仍标机器结果，保留其`human_listening_verified=false`，不改写历史模型证据。
-
-本次显式字幕构建覆盖**5场景、10条明确VOICE**，不是将47场景都标为完整。其余42个空字幕场景仍未被认定为无对白，`all_speech_transcribed=false`。普通无参数构建继续不启用字幕；此次测试ISO须显式传`--subtitle-catalog locales/zh-CN/subtitles.json`。主字库先并入新增“喂”，再统一生成正文、字幕、HD字库及最终ELF对应的运行补丁CRC。
-
-游戏内字幕位置、混色、换行、实际声音同步、场景跳过和存取仍由玩家验收。没有擅自启动模拟器。
-
-## 实际构建与独立验证
-
-源码归档提交：`a25c8878eb92b3d75204a6b60f86b6813db08106`。最终测试镜像：`build/full-text/Mystic-Nights-zh-CN-full-text.iso`，1,696,530,432字节，SHA-256 **`a86d77a444740520536e1121f82c2533ea91bc11c66887d29e1b26dadf51d9e9`**。
-
-| 离线检查 | 实际结果 |
+| 离线验证项 | 结果 |
 |---|---|
-| Python / 网页逻辑 | 444项单测及三套JS往返测试通过 |
-| 字幕源与绘制合同 | 47来源、5场景、10字幕；50组开始/结束/跳过指令回放通过 |
-| 字库 | 1,434映射；新增“喂”；正文/字幕统一重编码，8页HD字库重新生成 |
-| 原容量与媒体 | C005为889B+1B空格；声音/几何及其他过场成员逐字节保持，所有LBA/成员尺寸保持 |
-| 独立ISO副本正向与回滚 | 正向逐字节等于新ISO；回滚逐字节等于原盘`4eacce4e…379c3b`，恢复后基线再验通过 |
-| 干净Git源码重建 | 构建阶段40核心/HD文件及1,347网页文件全部逐字节相同；最终VERIFICATION另补实测记录 |
-| 默认构建 | 不带字幕开关仍生成原`820af76e…2fd89a`镜像，字幕未隐式开启 |
-| 图片与认可状态 | 非字库PNG全部保持；5页字库图因新增字码变化；164项旧认可延续，未自动批准待复查图 |
-| 匹配CRC的安装 | 新`8323B82A`的两份PNACH及游戏INI已就位；23张PNG（15图+8字体），5个失效字体key精确清理 |
-| 安装回滚夹具 | old23→new23→old23，原PNG/INI/无关文件完全恢复，新CRC文件移除 |
+| 单元与网页逻辑 | 444 项 Python 单测及 3 套 JS 往返测试通过 |
+| 字幕源与绘制回放 | 47 来源、5 场景、10 字幕；50 组开始/结束/跳过指令夹具通过 |
+| 主字库与 HD 字库 | 1,434 映射（新增“喂”）；正文/字幕统一重编码，8 页 HD 字库同步重建 |
+| 容量与媒体保护 | C005 为 `889B + 1B` 空格；声音/几何及其他成员、LBA 与尺寸全部保持 |
+| 独立副本正反向回滚 | 正向逐字节等于新 ISO；回滚逐字节等于原盘 `4eacce4e…379c3b` 并通过基线复验 |
+| 干净源码重建 | 40 件核心/HD 文件与 1,347 件网页文件逐字节一致 |
+| 默认无参数构建 | 仍产出原 `820af76e…2fd89a` 镜像，字幕未隐式开启 |
+| 图片与认可状态 | 非字库 PNG 保持；5 页字库因新增字码更新；164 项旧认可延续 |
+| 匹配 CRC 运行补丁安装 | 新 CRC `8323B82A` 两份 PNACH 与游戏 INI 就位（复制旧 `634DBCA7` 玩家勾选）；23 张 PNG（15 图 + 8 字体），精准清理 5 个失效字体键 |
+| 安装回滚夹具 | `old23 → new23 → old23`，原 PNG/INI/无关文件完全恢复，新 CRC 文件移除 |
 
-实际配置沿用`Documents/PCSX2`中现有全局Textures路径；没有硬套项目内空目录。新CRC的每游戏INI逐字节复制旧`634DBCA7`设置，保留玩家宽屏、双轴右摇杆及无限生命/子弹的选择，全局INI和旧设置保持。请冷启动新ISO检查字幕，旧即时存档携带的是旧执行状态。
-
-精确argv、输入、原样输出、退出码、安装收据和回滚证明见本地`build/full-text/VERIFICATION.txt`及`build/subtitle-listening-20261106/`；源码和文本已推送，完整游戏文件仍仅保留本地。
+实际配置沿用 `Documents/PCSX2` 现有全局 `Textures` 路径。请冷启动新 ISO 验收字幕显示与同步（勿使用旧即时存档）。完整命令与日志保留在本地 `build/full-text/VERIFICATION.txt` 与 `build/subtitle-listening-20261106/`。

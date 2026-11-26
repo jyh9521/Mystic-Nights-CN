@@ -1,41 +1,37 @@
-# 高清替换的CLUT16显式取样配置
+# 高清替换的 CLUT16 显式取样配置
 
-## 已核对的来源
+## 来源核对（Verified offline）
 
-**Verified offline**：原盘`ST0101_905.TM2`的TEX0为`0x10000221310000`，PSMT8、CSM1、CPSM2（16位调色板）。256×256的字节索引按同一块内顺序进入XXH3；CLUT16先变为逻辑RGBA调色板再进入独立XXH3。
+原盘 `ST0101_905.TM2` 的 `TEX0` 为 `0x10000221310000`（`PSMT8`、`CSM1`、`CPSM2` 16 位调色板）。256×256 像素索引按块内顺序计算 XXH3；CLUT16 须先展开为逻辑 RGBA 调色板再计算独立 XXH3。
 
-固定参考为PCSX2 **v2.9.155**：
+参照固定版本 PCSX2 **v2.9.155** 源码：
 
-- [GSClut.cpp](https://github.com/PCSX2/pcsx2/blob/v2.9.155/pcsx2/GS/GSClut.cpp)的`Expand16`（约812..845行）将RGB5直接左移3位，并从TEXA选择alpha。
-- [GSTextureReplacements.cpp](https://github.com/PCSX2/pcsx2/blob/v2.9.155/pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp)的`HashCacheKeyFromTextureName`及索引纹理命名路径不另添TEXA字段；实际展开的RGBA参与CLUT hash。
+- [GSClut.cpp](https://github.com/PCSX2/pcsx2/blob/v2.9.155/pcsx2/GS/GSClut.cpp) 的 `Expand16`（约 812..845 行）：将 RGB5 直接左移 3 位（不可按 `*255/31` 归一化或 bit 复制），并依据 `TEXA` 选择 alpha。
+- [GSTextureReplacements.cpp](https://github.com/PCSX2/pcsx2/blob/v2.9.155/pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp) 的 `HashCacheKeyFromTextureName`：索引纹理文件名不额外附带 TEXA 字段，由展开后的 1,024 字节 RGBA 参与 CLUT 哈希。
 
-不能将RGB5按`*255/31`归一化或作bit复制为255。已核对的原盘贴图按`TA0=0,TA1=128,AEM=false`展开后，RGB5白为248，透明/不透明alpha为0/128。原纹理hash`a96bd077c53d25b4`、调色板hash`1b801200428cb3db`精确匹配所提供高清包中的`a96bd077c53d25b4-1b801200428cb3db-00002213.dds`。另外三种G293与CLUT16的G282也与所提供DDS的源键精确匹配，原样记录见本地`build/runtime-feedback-20261106/font/clut16-source-verification.json`。
+按 `TA0=0, TA1=128, AEM=false` 展开后（RGB5 白为 `248`，alpha 为 `0` / `128`），`ST0101_905.TM2` 的纹理哈希 `a96bd077c53d25b4` 与调色板哈希 `1b801200428cb3db` 精确命中外部高清包中的 `a96bd077c53d25b4-1b801200428cb3db-00002213.dds`（另三种 G293 与 CLUT16 的 G282 亦精确命中，原始记录见本地 `build/runtime-feedback-20261106/font/clut16-source-verification.json`）。
 
-这些源键对应和静态代码规则不是本机游戏加载观测；没有启动模拟器。
+## 配方声明与拒绝规则
 
-## 配方与拒绝规则
-
-CLUT16图字行必须显式声明：
+CLUT16 图字项必须在配方中显式声明：
 
 ```json
 "clut16_texa": {"ta0": 0, "ta1": 128, "aem": false}
 ```
 
-`tim2_replacement_identity`和`raw_atlas`接收同名可选参数；图字构建器将该行配置同时用于最终原生图身份、无字基底解码及输出证明，避免一个环节错误沿用CLUT32假设。
+`tim2_replacement_identity` 与 `raw_atlas` 均接收同名可选参数，确保最终原生身份、无字基底解码与输出校验使用同一配置：
 
-- CLUT16缺省/空配置、额外键、布尔伪整数、超出字节的TA0/TA1或非布尔AEM均拒绝。
-- 当前仅实现已核对的`AEM=false`分支；`AEM=true`明确拒绝，不猜未观察的零色透明行为。
-- 只接收单mip、256项16位调色板、匹配尺寸的PSMT8、CSM1/CPSM2；长度、源身份或TEX0不符时拒绝。
-- CLUT32原接口和产物身份规则不变；向CLUT32误传CLUT16配置也拒绝，不静默忽略。
-- 同一个索引源在其他实际TEXA/调色板/区域下可能另有键，须有独立证据后再声明；不制造无CLUT的通配文件名。
+- 拒绝 CLUT16 缺省/空配置、额外键、布尔伪整数、越界 `TA0`/`TA1` 或非布尔 `AEM`。
+- 当前仅支持已核对的 `AEM=false` 分支，显式拒绝 `AEM=true`。
+- 仅接受单 mip、256 项 16 位调色板、尺寸匹配的 `PSMT8` + `CSM1`/`CPSM2`。
+- 向 CLUT32 误传 `clut16_texa` 直接拒绝，不静默忽略。
+- 同一索引源在不同运行时 `TEXA`/调色板下可能产生不同键，须有独立证据后再声明，不生成无 CLUT 通配文件名。
 
-## 回归
-
-`tests/test_hd_palette.py`使用自创16×16索引TIM2、CSM1/线性CLUT和独立RES夹具验证RGB5左移、raw alpha、严格配置、头部拒绝和图字调用链。完整夹具包经过PNG回读、安装和独立撤销；没有提交原游戏资源。
+## 回归测试
 
 ```powershell
 python -B -X utf8 -m unittest discover -s tests -p test_hd_palette.py
 python -B -X utf8 -m unittest discover -s tests -p test_hd_*.py
 ```
 
-新增5项及全部32项HD测试通过；实际数量随后可随其他回归增加。完整底层覆盖检查与该配置独立，不能因支持CLUT16而跳过来源、范围、完整覆盖或正反向差分验证。
+`tests/test_hd_palette.py` 使用自创 16×16 索引 TIM2 与独立 RES 夹具验证 RGB5 左移、原始 alpha、严格参数校验、头部拒绝与完整安装/撤销链路（新增 5 项，全部 32 项 HD 测试通过）。

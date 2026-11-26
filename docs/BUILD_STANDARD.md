@@ -1,44 +1,41 @@
 # Build and Reproducibility Standard
 
-This file owns shared build requirements; the actual procedure remains in [BUILDING](../BUILDING.md). Shared identity rules are in [the core standard](LOCALIZATION_STANDARD.md); test gates are in [acceptance](ACCEPTANCE.md).
+This specification defines shared build requirements. Actual project inputs, commands, and outputs live in [BUILDING.md](../BUILDING.md); input-identity rules live in [LOCALIZATION_STANDARD.md](LOCALIZATION_STANDARD.md); verification gates live in [ACCEPTANCE.md](ACCEPTANCE.md).
 
-The project [BUILDING](../BUILDING.md) owns actual game/platform/region/disc/build identities, supported input manifest, locales/adapters, dependency lock, working directory, fonts/hashes/licenses, entry points, output names and reproducibility comparator. Keep those values verified and distinguish historic commands from current ones.
-List external tools by exact version, source, digest and configuration. Include font rasterizer/encoder versions and settings when they affect output.
-Store local paths in an ignored config file with a checked-in example; accept quoted Unicode paths and paths with spaces.
-Document operating-system/architecture requirements and manual operations with exact inputs and outputs.
+## Project build metadata
 
-## Build sequence
+[BUILDING.md](../BUILDING.md) owns the concrete game/platform/region/disc/build identities, supported-input manifest, locales/adapters, dependency locks, working directory, locked fonts (with hashes and licenses), CLI entry points, output filenames, and reproducibility comparator. Keep those values verified and clearly separate historical commands from current ones.
 
-1. Validate dependencies and supported input manifest, then create an isolated working copy.
-2. Extract resources deterministically; record extraction source and stable identifiers.
-3. Merge and validate translations using [the data contract](DATA_CONTRACT.md).
-4. Generate fonts/assets using [the asset specification](ASSET_LOCALIZATION.md).
-5. Rebuild resources and apply version-specific executable changes; update dependent metadata.
-6. Read the result back and compare intended/unintended changes.
-7. Assemble only allowlisted release files, notices and install instructions.
-8. Produce content hashes and a build manifest; test the actual package through G4.
+- Pin external tools by exact version, source, digest, and options—including font rasterizers or encoders that affect output bytes.
+- Keep machine-local paths in an ignored config file (with a tracked example) and support quoted Unicode paths and spaces.
+- Document OS/architecture prerequisites and any unavoidable manual steps with exact inputs and outputs.
 
-Validate translations before writing runtime resources. Stop on fatal errors; never let stale output masquerade as a successful build.
-Use one obvious documented entry point where practical. A specific CLI is a project decision; do not copy a hypothetical command into player instructions as an implemented feature.
+## Build pipeline
+
+1. Validate dependencies and the supported-input manifest, then create an isolated working copy.
+2. Extract resources deterministically, recording extraction source and stable IDs.
+3. Merge and validate translations against [DATA_CONTRACT.md](DATA_CONTRACT.md).
+4. Generate fonts and localized assets per [ASSET_LOCALIZATION.md](ASSET_LOCALIZATION.md).
+5. Rebuild resources, apply version-bound executable patches, and update dependent metadata.
+6. Read outputs back and compare intended vs. unintended changes.
+7. Assemble only allowlisted release files, notices, and install instructions.
+8. Emit content hashes and a build manifest, then test the actual package through G4.
+
+Always validate translations before writing runtime assets, fail fast on fatal errors, and never let stale outputs masquerade as a fresh build. Prefer one clear documented entry point; never put hypothetical CLI commands into player instructions.
 
 ## Reproducibility
 
-Keep ordering, locale, normalization, timestamps, random seeds, compression and font settings deterministic where practical.
-Pin dependencies; identify every manual or external input.
-Before each supported release, build in a fresh directory using only documented inputs. Build twice when claiming deterministic output.
-Declare byte-identical, normalized-structural or scenario-tested functional equivalence and provide the actual comparison.
-If timestamps differ, isolate and explain those bytes instead of ignoring all binary differences.
+Keep ordering, locale, normalization, timestamps, random seeds, compression, and font settings deterministic wherever practical. Pin dependencies and declare every external or manual input. Before any supported release, rebuild in a fresh directory from documented inputs only—and build twice when claiming deterministic output. Declare byte-identical, normalized-structural, or scenario-tested functional equivalence with an actual comparison; if timestamps differ, isolate those exact bytes instead of ignoring all binary diffs.
 
 ## Build and release records
 
-Record source revision/tree hash, input manifest, locale/config digest, dependency versions, exact command, exit code, validation report and output hashes.
-Separate tool tests runnable on synthetic fixtures from private-input integration tests.
-CI may run synthetic tests publicly; do not upload game inputs or restricted artifacts as CI logs/artifacts.
-Never report private-input or runtime checks as passed when CI only ran fixtures.
-Test the extracted release package, not only the developer's build directory.
-Installation behavior belongs in [the installation specification](INSTALLATION_STANDARD.md).
+Record source revision/tree hash, input manifest, locale/config digest, dependency versions, exact command, exit status, validation report, and output hashes.
 
-## Troubleshooting record
+- Separate public synthetic-fixture tests from private-input integration tests.
+- CI may run synthetic tests publicly, but must never upload game assets or restricted artifacts as logs or build outputs.
+- Never report private-input or runtime checks as passed when CI only executed fixtures.
+- Always test the extracted release archive, not just the developer's build directory. (See [INSTALLATION_STANDARD.md](INSTALLATION_STANDARD.md) for installation requirements.)
 
-For each recurring failure, link its case in [pitfalls](PITFALLS.md), the failed command, actionable diagnostic and verified repair.
-Keep diagnostics specific: expected versus actual identity, missing dependency, encoding failure, failing resource/ID or output mismatch.
+## Troubleshooting
+
+Link recurring build failures to [PITFALLS.md](PITFALLS.md) with the failing command, concrete diagnostic (expected vs. actual identity, missing dependency, encoding error, failing resource/ID, or output mismatch), and verified fix.

@@ -1,21 +1,21 @@
 # Issue Lifecycle and Evidence Standard
 
-Actual current and historical issues remain in [KNOWN_ISSUES](KNOWN_ISSUES.md). This specification neither closes nor reopens an issue by itself.
+Actual open and historical issues for this project live in [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
 
-## Independent fields
+## Independent tracking fields
 
-- Status: `open`, `investigating`, `partially_fixed`, `fix_pending_verification`, `fixed_in_development`, `fixed_in_release`, `deferred`, `wont_fix`.
-- Severity: `critical`, `high`, `medium`, `low`, `cosmetic`.
-- Attribution: `localization`, `original_game`, `emulator`, `other_mod`, `unknown`.
-- Attribution confidence: `verified`, `high_confidence_deduction`, `unverified_hypothesis`.
-- Workaround: separate description, not a lifecycle status.
-- Affected versions/platforms/locales/scenes: explicit sets, not statuses.
+Keep lifecycle status, severity, attribution, and workarounds separate:
 
-An issue can be open, high severity and emulator-specific at the same time.
-Treat corruption and progression blockers as release blockers under [acceptance](ACCEPTANCE.md).
-Severity reflects impact, not effort to fix.
+- **Status:** `open`, `investigating`, `partially_fixed`, `fix_pending_verification`, `fixed_in_development`, `fixed_in_release`, `deferred`, `wont_fix`
+- **Severity:** `critical`, `high`, `medium`, `low`, `cosmetic` (reflects player impact, not fix effort)
+- **Attribution:** `localization`, `original_game`, `emulator`, `other_mod`, `unknown`
+- **Attribution confidence:** `verified`, `high_confidence_deduction`, `unverified_hypothesis`
+- **Workaround:** separate field, not a status
+- **Affected scope:** explicit sets of builds, platforms, locales, and scenes
 
-## Issue template
+An issue can simultaneously be `open`, `high` severity, and `emulator`-attributed. Data corruption and progression blockers always block a supported release under [ACCEPTANCE.md](ACCEPTANCE.md).
+
+## Issue record template
 
 ```text
 Issue ID and title:
@@ -32,12 +32,15 @@ Fix revision / regression case / verification result:
 First release containing the verified fix:
 ```
 
-Use `fix_pending_verification` for a proposed/code fix without a passing regression. Use `fixed_in_development` only after candidate-bound regression verification, and `fixed_in_release` only when that verified fix is shipped in an identified release.
-Record untested versions as untested, not supported. Preserve a short history after resolution.
+Status promotion rules:
 
-## Coverage prompts
+- Use `fix_pending_verification` when code is written but no regression check has passed yet.
+- Use `fixed_in_development` only after candidate-bound regression verification passes.
+- Use `fixed_in_release` only once that verified fix ships in an identified release.
+- Label untested versions as `untested`, never `supported`, and keep a brief resolution history.
 
-Look for untranslated/wrong-context text, missing glyphs, clipping, wrapping, subtitles, audio references, script progression, saves, regional variants, loader/mod conflicts, installation, performance and memory.
-Include packaging-only failures independently of developer builds.
-Record actual resolutions, UI scales, emulator backends and settings rather than assuming a defect affects all environments. Include OS/driver/GPU/CPU dependencies when observed, and distinguish suspected causes from verified ones.
-For crashes, retain trigger, reproducibility, stack/address when available and unpatched comparison. For binary detections, record the exact file hash, build/source provenance, detection and investigation evidence; call a false positive only when supported. For proxy-loader conflicts, record the colliding DLL/module and whether chaining is verified.
+## What to check and record
+
+Watch for untranslated or miscontextualized text, missing glyphs, clipping, wrapping errors, subtitle sync, audio references, script progression, saves, regional variants, loader/mod conflicts, installer edge cases, performance, and memory issues—including packaging-only bugs distinct from developer builds.
+
+Record concrete resolutions, UI scales, emulator backends, settings, and OS/driver/GPU/CPU factors instead of assuming every environment behaves identically. For crashes, retain trigger steps, reproducibility, stack/address if available, and unpatched-baseline behavior. For antivirus/binary detections, log exact file hash, build provenance, and investigation findings before calling anything a false positive. For proxy-loader conflicts, record the colliding DLL/module and whether chaining is verified.

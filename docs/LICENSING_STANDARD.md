@@ -1,22 +1,22 @@
 # Component Inventory and Attribution Standard
 
-The actual terms and authorship remain in [LICENSING](../LICENSING.md) and the existing formal notices. This migration does not replace a license, attribution or redistribution decision.
+Actual licensing terms and attribution notices for this repository live in [LICENSING.md](../LICENSING.md), `LICENSE`, and [LICENSE-translations.md](../LICENSE-translations.md).
 
 ## Component and release inventory
 
-For each bundled component record path, source URL, author, version/commit, license identifier, notice location, modifications and redistribution decision/evidence.
-Track code, fonts, tools, documentation, translation, image layers and generated media separately.
-For mixed translation files, identify source text versus contributor translation; a project license grants no rights over the underlying game content.
-For generated outputs, inspect their contents and input terms; generation alone creates no blanket redistribution permission.
+For every bundled or referenced component, record path, source URL, author, pinned version/commit, license identifier, notice location, local modifications, and redistribution decision:
 
-Prefer transformations and locally generated payloads when original game assets must remain user-supplied.
-Do not commit complete proprietary executables, archives, media or fonts without explicit permission.
-Apply the same inventory to releases and CI artifacts, not just the Git repository.
-Keep attribution in a shipped notice file where required. Document uncertain components rather than marking them redistributable by default.
+- Track code, fonts, tools, documentation, translations, image layers, and generated media separately.
+- In mixed translation files, distinguish original game text from contributor translations—a project license never grants rights over the underlying game content.
+- For generated outputs, inspect both the output contents and input terms; running a build script does not automatically confer redistribution rights.
+- Prefer reproducible transformations and locally generated payloads whenever original game assets must remain user-supplied.
+- Never commit complete proprietary executables, archives, media, or fonts without explicit permission.
+- Apply the same inventory audit to release packages and CI artifacts, not just the Git tree.
+- Ship required attribution notices with releases, and document uncertain components rather than treating them as freely redistributable.
 
-## Upstream and contributions
+## Upstream attribution and contributions
 
-Preserve upstream notices and compatible licensing, including source-available/EULA terms where applicable.
-Record what was reused and independently verified; credit technical discoveries as well as code.
-Contributors follow the license for the relevant material as described in the formal files.
-Add project-specific exceptions by path/material and governing notice, without suggesting that local wording overrides third-party rights.
+- Preserve upstream notices and compatible licensing, including source-available or EULA terms where applicable.
+- Document what was reused vs. independently verified, crediting reverse-engineering discoveries as well as code.
+- Contributors submit work under the governing license for the relevant material.
+- Record project-specific overrides by path/material and governing notice without implying that local wording overrides third-party rights.

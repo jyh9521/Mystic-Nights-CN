@@ -1,155 +1,124 @@
 # 技术说明
 
-> 新增研究记录按[研究与格式规范](docs/RESEARCH_STANDARD.md)组织；本页既有技术事实、版本身份、置信度及历史结果保留。规范迁移不提升现有验证层级。
+> [!NOTE]
+> 新增研究记录请遵循 [研究与格式规范](docs/RESEARCH_STANDARD.md)。本页汇总本作已核实的技术事实、内存/文件偏移与工程实现；文中标注的 **Verified** / **Verified offline** 均指静态文件、指令或离线回读验证，不自动代表已完成实机/模拟器通关验收。
 
-## 外部高清材质兼容包
+基线版本为韩版 PS2 **SCKA-20055**（完整身份见 `assets/game-version.json`）。早期 PoC 阶段已收到玩家关于菜单中文显示的实机反馈，全文版测试说明见 [TESTING.md](docs/TESTING.md)。
 
-2026-11-07新增源绑定整组分类：核对全部1,140 TIM2／2,634引用，7,754未改材质保留原DDS；基包的原图字／字体捕获组先整体退役，再由当前字体与实际同稿高清图字取得所有权。现行流程恢复完整CLUT，并把4组共享旧索引正确分裂为新键，不再保留180张原生文字回退。见[HD_LOCALIZATION.md](docs/HD_LOCALIZATION.md)；PSMCT32的8个匹配键和旧兼容基线见[EXTERNAL_HD_PORT.md](docs/EXTERNAL_HD_PORT.md)。
+## 显示资源总览（Verified）
 
-## 当前图片修订
-
-最新e97f意见重做8张完整汉化构图，采用新字稿/完整物理印字面和原CLUT候选alpha约束，包含3个淡色实验室重复铭文字段。源绑定数据、字号/中心、原几何保护和证据等级见 [IMAGE_FEEDBACK_E97F.md](docs/IMAGE_FEEDBACK_E97F.md)。下文此前字稿恢复和局部修床为历史方法，不代表当前8张的实现。
-
-## 证据和边界
-
-2026-11-08 后续 **Verified offline**：已从在用目录/FAT 确认本地本作 `SAVEHEADER` 为 400 字节、10 槽；同一个旧地名的另一字节命中在保留备份块。142 个实装 ALIAS 与固定旧字节回放全部通过，原位图/CLUT/FNT 与高清页回读也通过；宏文件中 20 条原 CP949 默认值仍有显示风险。400/8064/4800 三种结构/返回大小与 9 个原 ELF 锚点已落入 `assets/save-data-layout.json`，具体类型与复核结果见 [SAVE_TEXT_AUDIT.md](docs/SAVE_TEXT_AUDIT.md)。
-
-2026-11-08 **Verified offline**：玩家截图中的“敬换保算客”与只读记忆卡样本 `b7dab7a7b0e6bbcbb4cf` 完全对应；同一字节在前版 1433 字码表中为“数据保管室”。随后新增“喂”时按 Unicode 重新排序分配，导致 1108 个既有字符换码。修复复用 `allocate_codes(existing_mapping=...)`，将旧 1433 分配固定为存档 ABI，新字显式追加，普通构建拒绝未入码本的新字；没有修改保存/读取代码或记忆卡。原生/HD 字库仍需同步重建。证据与运行复查边界见 [SAVE_LABEL_COMPATIBILITY.md](docs/SAVE_LABEL_COMPATIBILITY.md)。
-
-基线为韩版PS2 SCKA-20055，完整身份见`assets/game-version.json`。下述**Verified**指文件/指令静态验证，不自动代表游戏内行为已经验收。PoC已有菜单中文反馈；工具没有启动游戏，全文版测试见`docs/TESTING.md`。
-
-## 全文构建 — Verified 静态证据
-
-- 结构化目录2178条逻辑正文：2176条非空正文全部有译文，2条原始空白保留。1324条对白/事件、189条道具说明/提示、92页文档、429个主ELF字段及142个场景 ALIAS 显示名；文档镜像展开后2268个物理字段，加38个补充主ELF槽共2306。
-- `full-text`在仍有`untranslated`时拒绝构建；每次从原盘重提取并核对全部源ID、偏移、容量、上下文、原文及hash。图片、辅助文本和关联名称独立记数。
-- 全文字体策略`retained-display-text`只释放实际被本次译文替换的字节范围；每个范围绑定原盘hash、原字节、目标hash和名称引用闭包。未替换的SCR显示字段、纯文本及主ELF严格CP949 NUL整串/后缀仍受保护，含主ELF机器码巧合，不通过排除代码段增加容量。
-- 原主字体2444双字节槽中保护379码位，候选2065；候选集合按大端双字节拼接的SHA-256为`e25919ff4bbe60893fd59f397a8bc380c078a8b127aabd4f5b2028925de3ca3b`。具体译文绑定和实际字符集合由每次构建重算。
-- `source-text-survey`旧partial策略保持原状：保护1356、候选1088，旧首批646字形与340物理槽的记录见`docs/VERIFICATION.md`。
-
-字体候选仅意味着未见于上述保留文本调查；不证明动态构字、用户输入、压缩资源和未知显示路径全局无引用。数值GEO/ANI/BIN/SCN中的严格CP949串也会误报2428/2444字形，任意相邻字节更命中全部2444，因此诊断与真实文本证据分开，不能把字节巧合当渲染引用。字体索引、尺寸、metrics、CLUT、ASCII不变；只覆盖所选槽像素。
-
-`linked_names.py`把113名闭合到698字段（560 SCR / 99 SCN / 39 ELF），NETSUB 14名与148掉落引用无新增/缺失定义。ELF只取PT_LOAD内完整NUL边界，排除12个高级武器名后缀。后缀地址未见4字节对齐指针或ADDIU/ORI/DADDIU低位候选；此负面范围不排除GP-relative/计算地址。全文构建原子回填全部698处；与正文相交的39个ELF名称必须字节一致。通用合并器拒绝同一原字节的冲突改动，验证器独立重建全部引用并回读。
-
-`auxiliary.py`按版本重新提取NETGUICD的270个UTF-8韩文槽、8180字节CP949协议和主ELF38个明确附加槽。辅助译文全部回填；网络模块使用独立PF别名映射，主程序使用双字节字码。协议保持CR CR LF行结束、唯一`<END>`终止标记和原文件长度；正文后的余量补NUL。网络对话逐条保留原换行数量、printf顺序和原NUL槽容量。
-
-PF结构、原机器字节锚点和映射方案见`docs/NETWORK_FONT.md`；图像文字清单与重建范围见`docs/GRAPHICS_TEXT.md`。固件存档标题属于另一显示域，须单独按CP932/ASCII转换链处理，不使用游戏FNT字码。
-
-## 中文折行与锐利栅格 — Verified offline
-
-`RenderString` 原 `0x155EB0..0x155F40` 的 144 字节 lookahead 识别 ASCII 字母、数字和部分标点，高位双字节路径直接允许折行。它不识别映射后的中文句号，是孤立句号换到下一行的直接静态原因。新块就地解码下一字码，保留 ASCII 单词规则，并查询 locale 提供的禁行首集合。当前 22 个实际码值加终止项共 46 字节，放在 `SCKA_200.55@001522a0` 已译 C 字符串第一个 NUL 后的对齐余量；原文哈希、容量、空余量、144 字节锚点均强校验。既有缓冲、查找记录、字宽、控制码、ELF 段及文件大小不变。验证器执行标准标量 MIPS 的有界指令夹具，不启动游戏；屏幕边缘、滚动与停顿由玩家验收。
-
-正文原生位图不是 JPEG。原 4 倍 LANCZOS 缩小会留下低覆盖边缘采样；现在采用正面积 BOX 和 24/224 覆盖阈值。统一基线，保持 12ppem、13 像素可见字格、全部 FNT metrics 和原 CLUT。修改版验证从锁定字体独立生成 1434 字形，逐字节对照八页实际 ISO 图集；小分辨率本身及模拟器滤波的观感仍需玩家复查。
-
-## 场景 ALIAS 与图像变体 — Verified / High-confidence deduction
-
-已验证：场景 `ROOM_SPECIFIC` 段的 `ALIAS ROOMxx "韩文"` 共 142 个显示字段；`ReadSceneDef` 于 `0x160DC4` 调用 `ReadRoomSpecific`，后者解析房间键和紧随的引号字符串，而非把它当资源路径。此前工具错误地把所有 ALIAS 都归为标识，留下未译韩文；字库替换后这些字可显示成混乱字形。引号内容属于截图中房间标签来源的判断为高置信推断，显示位置的最终对应仍由玩家确认；不把 `RenderUiPlay` 的玩家名绘制调用误当成房间名证据。
-
-全部1140张源TIM2、2634个引用已分类。当前191张汉化TIM2的505个字段写入359个物理成员，另有RGB24图片、2张原图保留及保留的D.I.A标识。全盘审查与locale安装清单分离，同名、多光照及`_C`家族必须闭合。每一处成稿保持原TIM2结构和CLUT，反向差分逐字节复原；允许修改区域之外的变化由验证器拒绝。见 [ARTWORK_AUDIT.md](docs/ARTWORK_AUDIT.md)。
-
-## 可选宽屏与金手指
-
-独立配方 `assets/runtime-patches.json`，实现与界面译名分离。原盘 ELF 的 PCSX2 XOR 标识实际为 `2383B74A`，不是上游参考文件的 `83B9AE36`；中文 ELF 也必须重算，不能照抄文件名。三项宽屏系数沿用 Arapapa 的已公开地址/数值并逐条核对本盘原指令；其余三组根据本盘函数独立定位。十处写入仅用于生成可选 PNACH，不改默认镜像的玩法/比例。16 种组合均做内存副本回滚；右摇杆 1792 个轴值/角度夹具、五处消耗/受伤存储的 50 个夹具及投影比例通过。不把这些离线夹具说成游戏内无限生命或通关验收，详见 [RUNTIME_PATCHES.md](docs/RUNTIME_PATCHES.md)。
-
-## 上游参考
-
-Jeremy DeCola 的 [Mystic Nights Translation](https://github.com/jeremydecola/Mystic-Nights-Translation)，锁定 `d58734cccf29b702330d131ea981de45512d3b76`。
-
-参考了其对白、道具、文档资源定位与历史故障说明；独立验证了 RES 成员结构、韩文字节编码、文档镜像、道具引用和字体实现。英文目录只用于对照，构建直接从韩版原盘生成；没有套用上游完整 ELF、网络服务器修改或全资源覆盖。
-
-## 显示资源图 — Verified
-
-| 资源 | 内容 | 当前处理 |
+| 资源 | 内容 | 当前处理方式 |
 |---|---|---|
-| `SCKA_200.55` | 系统提示、菜单标签、武器/道具镜像等 | 主目录429槽及附加38槽全部翻译 |
-| `RES/SUBSYS.RES:EVENT.SCR` | 剧情/事件文本 | 全部1324条非空显示字段，包括后续楼层与结局 |
-| `RES/SUBSYS.RES:ITEM.SCR` | 113个道具定义及说明 | 正文与关联名同步回填 |
+| `SCKA_200.55` | 系统提示、菜单标签、武器/道具镜像等 | 主目录 429 槽及附加 38 槽全部翻译 |
+| `RES/SUBSYS.RES:EVENT.SCR` | 剧情与事件文本 | 全部 1,324 条非空显示字段（含后续楼层与结局） |
+| `RES/SUBSYS.RES:ITEM.SCR` | 113 个道具定义及说明 | 正文与关联名称同步回填 |
 | `RES/NETSUB.RES` | 网络道具和掉落表 | 同一译名与对应正文同步回填 |
-| `RES/UI/ITEM.RES:DOCUMENT.SCR` | 道具栏阅读文档 | 原版与下一项完全镜像 |
-| `RES/UI/DOCUMENT.RES:DOCUMENT.SCR` | 取得文档时阅读 | 两份应由同一译文生成 |
-| `RES/SCENE/**/*.RES` | 地图/物品引用、场景对象 | 已识别SCN和SCR名称引用同步回填 |
-| `RES/SYSTEM.RES` | 字体、UI资源 | 只覆盖所需字形像素 |
-| `NETGUICD.ELF`、`NETGUI/KOREAN.PF` | 网络设置 | 270字段与所需PF中文字形同步生成 |
-| `DATA/AGREE.TXT` | 服务协议 | 全部5章17条及结束标记 |
-| TIM2图片文字 | 贴图显示路径 | 独立图像清单，不混入正文条数 |
+| `RES/UI/ITEM.RES:DOCUMENT.SCR` | 道具栏阅读文档 | 与下一项完全镜像 |
+| `RES/UI/DOCUMENT.RES:DOCUMENT.SCR` | 取得文档时阅读 | 两份由同一译文同步生成 |
+| `RES/SCENE/**/*.RES` | 地图/物品引用、场景对象与房间名 | 已识别 SCN/SCR 名称引用与 142 个房间 ALIAS 同步回填 |
+| `RES/SYSTEM.RES` | 字体、UI 资源 | 仅覆盖所需字形像素 |
+| `NETGUICD.ELF`、`NETGUI/KOREAN.PF` | 网络设置 | 270 字段与所需 PF 中文字形同步生成 |
+| `DATA/AGREE.TXT` | 服务协议 | 全部 5 章 17 条及 `<END>` 终止标记 |
+| TIM2 图片文字 | 贴图显示路径 | 独立图像清单，不混入正文条数 |
 | `NETGUI/BG.RGB` | 640×448 RGB24 联网背景 | 独立 raw-image 配方和可逆像素差分，标题已写入 |
 
-原盘有724个文件，其中209个 RES 严格解析到文件末尾；179个 SCR 的显示原文提取后原样回填可做到逐字节一致。
+原盘共 724 个文件，其中 209 个 RES 可严格解析到文件末尾；179 个 SCR 的显示原文提取后原样回填可做到逐字节一致。
 
-脚本共2879个物理引号字段：1699显示、227显示兼查找键、333道具引用、611其他标识、9密码。1699并非独立译文数，包含92页文档的双份镜像；脚本之外的贴图文字不计入。合并429个 ELF 槽，提取目录共3308字段，不作为汉化完成率。
+脚本共包含 2,879 个物理引号字段：1,699 显示、227 显示兼查找键、333 道具引用、611 其他标识、9 密码（其中 1,699 包含 92 页文档的双份镜像，且不含贴图文字）。合并 429 个 ELF 槽后，提取目录共 3,308 个字段。
 
-## 字体与双字节解码 — Verified 静态证据
+## 全文构建与字码保护（Verified 静态证据）
 
-`FONT.FNT` 有2539条14字节记录，包含95 ASCII、94 Jamo与2350韩文音节。它通过纹理名哈希定位8张256×256的索引 TIM2。细节见 `docs/FILE_FORMATS.md`。
+- **逻辑与物理槽位**：结构化目录共 2,178 条逻辑正文——2,176 条非空正文全部已译，2 条原始空白保留（1,324 条对白/事件、189 条道具说明/提示、92 页文档、429 个主 ELF 字段、142 个场景 ALIAS 显示名）。文档镜像展开后为 2,268 个物理字段，加上 38 个补充主 ELF 槽共 2,306 槽。`full-text` 模式遇到 `untranslated` 会拒绝构建；每次构建都会从原盘重提取并核对全部源 ID、偏移、容量、上下文、原文与哈希。
+- **字库保护策略**：全文策略 `retained-display-text` 仅释放实际被译文替换的字节范围（绑定原盘哈希、原字节、目标哈希和名称引用闭包）。未替换的 SCR 显示字段、纯文本及主 ELF 严格 CP949 NUL 整串/后缀仍受保护（包括主 ELF 机器码中的巧合字节）。
+- **候选字码空间**：原主字体 2,444 个双字节槽中保护 379 个码位，剩余 2,065 个候选码位（候选集合按大端双字节拼接的 SHA-256 为 `e25919ff4bbe60893fd59f397a8bc380c078a8b127aabd4f5b2028925de3ca3b`）。早期的 `source-text-survey` partial 策略保护 1,356、候选 1,088（首批 646 字形 / 340 物理槽记录见 [VERIFICATION.md](docs/VERIFICATION.md)）。
+- **保护边界**：静态候选集不代表动态构字、玩家输入或压缩资源全局无引用；同时数值文件（GEO/ANI/BIN/SCN）中的严格 CP949 串会误报 2,428/2,444 字形，任意相邻字节更会命中全部 2,444，因此字节巧合不作为渲染引用依据。字体索引、尺寸、metrics、CLUT 和 ASCII 均保持不变，仅覆盖所选槽像素。
+- **道具关联闭包**：`linked_names.py` 将 113 个规范名称闭合到 698 个字段（560 SCR / 99 SCN / 39 ELF），NETSUB 14 名与 148 处掉落引用无新增或缺失。ELF 仅取 `PT_LOAD` 内完整 NUL 边界，排除 12 个高级武器名后缀（后缀地址未见 4 字节对齐指针或 ADDIU/ORI/DADDIU 低位候选，但不排除 GP-relative 或计算地址）。全文构建原子回填全部 698 处，与正文相交的 39 个 ELF 名称须字节一致。
+- **辅助文本与网络模块**：`auxiliary.py` 按版本重新提取 `NETGUICD.ELF` 的 270 个 UTF-8 韩文槽、8,180 字节 CP949 协议和主 ELF 38 个附加槽。网络模块使用独立 PF 别名映射，主程序使用双字节字码；协议保留 `CR CR LF` 行尾、唯一 `<END>` 标记及原文件长度（余量补 NUL）；网络对话保留原换行数量、printf 顺序与原 NUL 槽容量。PF 结构见 [NETWORK_FONT.md](docs/NETWORK_FONT.md)，图像文字见 [GRAPHICS_TEXT.md](docs/GRAPHICS_TEXT.md)。固件存档标题属于独立显示域，须走 CP932/ASCII 转换链，不使用游戏 FNT 字码。
 
-原 ELF 保留 DWARF1 函数名和范围。加载段地址换算：`file_offset = VA - 0x100000 + 0x80`。
+## 字体与双字节解码（Verified 静态证据）
 
-| 函数/位置（VA） | 独立核对的行为 |
+`FONT.FNT` 共有 2,539 条 14 字节记录（95 ASCII、94 Jamo、2,350 韩文音节），通过纹理名 djb2 哈希定位 8 张 256×256 的 8-bit 索引 TIM2，细节见 [FILE_FORMATS.md](docs/FILE_FORMATS.md)。
+
+原 ELF 保留 DWARF1 函数名与范围，加载段地址换算公式为 `file_offset = VA - 0x100000 + 0x80`：
+
+| 函数 / 位置（VA） | 独立核对的行为 |
 |---|---|
-| `GetHashCode`，`0x1488b0..0x14890c` | seed=5381、乘33加有符号字节；ASCII字体名全部匹配FNT哈希 |
-| 字形查找，`0x155850..0x1558e4` | 二分查找，`0x155858` 写死上限2539 |
-| `RenderString`，`0x155c70..0x15663c` | `0x155dd0..0x155df0` 检测lead高位，组成`(lead<<8)|trail`字形键 |
-| `LoadFont`，`0x156640..0x156820` | 读取14字节记录后Y加1、高度减1；13×14槽实际可见区13×13 |
+| `GetHashCode`（`0x1488b0..0x14890c`） | `seed = 5381`，乘 33 加有符号字节；ASCII 字体名全部匹配 FNT 哈希 |
+| 字形查找（`0x155850..0x1558e4`） | 二分查找，`0x155858` 硬编码上限 `2539` |
+| `RenderString`（`0x155c70..0x15663c`） | `0x155dd0..0x155df0` 检测 lead 高位，组成 `(lead << 8) | trail` 字形键 |
+| `LoadFont`（`0x156640..0x156820`） | 读取 14 字节记录后 `Y + 1`、`H - 1`；13×14 槽的实际可见区为 13×13 |
 
-`tools/inspect_font.py` 从原盘重新验证9处小段机器字节、4个DWARF函数范围、所有字形边界/零重叠和纹理结构，不依赖旧反汇编目录。REA Windows分析配置未支持本次MIPS反编译，未把该失败当作成功证据；结论来自原ELF的DWARF及独立指令检查。
+`tools/inspect_font.py` 直接从原盘重新验证 9 处机器字节、4 个 DWARF 函数范围、全部字形边界/零重叠及纹理结构（当时 Windows REA 配置不支持本次 MIPS 反编译，所有结论均基于原 ELF DWARF 与独立指令检查）。
 
-中文无需改解码器：将Unicode目标字符分配到已有双字节键，再覆盖对应字形像素。历史PoC用47个未使用Jamo槽，保留原文仍用的`A4F6`（ㆆ）以及全部韩文音节、ASCII、FNT坐标/宽度、调色板和其他字形。首批保护/分配方式见上节。
+中文汉化无需修改解码器：将 Unicode 字符映射到已有双字节键并覆盖对应字形像素即可（早期 PoC 使用 47 个未用 Jamo 槽，保留原文仍在使用的 `A4F6`（ㆆ））。
 
-Noto Sans CJK SC Regular按哈希锁定。历史partial用13px；全文出现全角分号后，完整字集的共同上下界超出13×13可见区，全文改用12px、4倍超采样，并统一平移整套字形的基线以完整容纳上升部/下伸部；不单独居中标点、不裁切。FNT的13×14单元及运行时13×13可见区保持。PF采用23px轮廓放入26×26单元。预览均从实际生成的位图解码，最终屏幕混色与可读性由玩家观察。
+字体采用按哈希锁定的 Noto Sans CJK SC Regular。历史 partial 版采用 13px；全文引入全角分号后，完整字集联合上下界超出 13×13 可见区，故全文版改为 12px、4× 超采样并统一平移基线，以完整容纳上升部与下伸部（不单独居中标点、不裁切）。PF 字库采用 23px 轮廓放入 26×26 单元。
 
-## 定长回填 — Verified
+### 中文禁行首折行与锐利栅格（Verified offline）
 
-- ELF槽核对完整原文和NUL，脚本槽核对原字节SHA、引号边界、容量与ID。
-- 所有替换只在原容量内补NUL，资源尺寸和成员顺序不变。
-- ISO仅在新副本的原LBA处写入同长度成员，不重建目录或移动扇区。
-- `verify_build.py`逐文件比较全部724文件，逐区间核对正文、名称引用、协议、网络槽、字体像素及独立图片/元数据配方；实际改动文件清单写入manifest。
-- 差分包包含改动范围的before/after、段哈希与原/新全镜像哈希；反向应用输出新文件。
+- **禁行首标点 lookahead**：`RenderString` 原 `0x155EB0..0x155F40` 的 144 字节 lookahead 仅识别 ASCII 字母、数字和部分标点，双字节路径直接允许折行，导致中文句号可能孤立出现在行首。新指令块就地解码下一字码，保留 ASCII 单词规则并查询 locale 提供的禁行首集合。当前 22 个标点码值加终止项共 46 字节，存放于 `SCKA_200.55@001522a0` 已译 C 字符串首个 NUL 后的对齐余量（强校验原文哈希、容量、空余量及 144 字节锚点，不扩展 ELF 段或改变文件大小）。验证器使用标准标量 MIPS 有界指令夹具回放。
+- **锐利栅格**：原 4× LANCZOS 缩小会产生低覆盖边缘毛边；现改用正面积 BOX 缩小与 `24/224` 覆盖阈值，统一基线，保持 12ppem、13px 可见字格、原 FNT metrics 和原 CLUT。修改版验证独立生成全部 1,434 字形并与 8 页 ISO 图集逐字节比对。
 
-## 道具与文档关联 — Verified 有限调查
+## 存档字码兼容与持久文本（Verified offline）
 
-`NAME`同时供显示和查找使用；关联包括ITEM定义、两份DOCUMENT、EVENT ITEM_LIST/DOCUMENT、VAMPIRE掉落、场景SCR MAP_ITEM、SCN和ELF镜像。RES调查发现113个规范名称、99个完整SCN键（72种名称），均映射到已知定义。
+- **存档地名串字根因与修复（2026-11-08）**：玩家截图中的“敬换保算客”与只读记忆卡样本 `b7dab7a7b0e6bbcbb4cf` 完全对应——该字节在前版 1,433 字码表中解码为“数据保管室”，但在后续新增“喂”字时按 Unicode 重排导致 1,108 个既有字符换码。修复方案复用 `allocate_codes(existing_mapping=...)`，将旧 1,433 个分配固定为 `locales/<locale>/font-mapping.json` 存档 ABI，新字显式追加，普通构建拒绝未入码本的新字，不修改保存/读取代码或记忆卡（原生与 HD 字库须同步重建）。详见 [SAVE_LABEL_COMPATIBILITY.md](docs/SAVE_LABEL_COMPATIBILITY.md)。
+- **全量存档结构审计（2026-11-08）**：从在用目录与 FAT 确认本作 `SAVEHEADER` 为 400 字节、10 槽（同地名另一字节命中位于保留备份块）。142 个实装 ALIAS 与固定旧字节回放、原位图/CLUT/FNT 及高清页回读均通过；`MACRO` 文件中 20 条原 CP949 默认快捷语仍有显示风险。`400 / 8064 / 4800` 三种结构/返回大小与 9 个原 ELF 锚点已记录于 `assets/save-data-layout.json`，详见 [SAVE_TEXT_AUDIT.md](docs/SAVE_TEXT_AUDIT.md)。
 
-SCN的已识别局部模式是`68 00 + name[32] + GEO文件名[32]`。某些NUL后的填充含旧数据，因此可改范围只到原终止符，不扩成32字节。完整SCN语法仍是 **Unverified**。最终容量由`linked_names.py`合并SCR、SCN和ELF后取所有引用的最小值；旧`inspect_links.py`的RES容量仅作研究参考。
+## 定长回填与关联约束（Verified）
 
-## 尖括号内的自然语言 — Verified 静态链
+- ELF 槽核对完整原文与 NUL，脚本槽核对原字节 SHA、引号边界、容量与 ID。
+- 所有替换只在原容量内补 NUL，不改变资源尺寸、成员顺序或 ISO 扇区 LBA。
+- `verify_build.py` 逐文件比对全部 724 个文件，并逐区间校验正文、名称引用、协议、网络槽、字体像素和图片配方；实际改动清单写入 `manifest.json`。
+- 差分包记录各改动区间的 before/after、段哈希及全镜像哈希，支持独立副本可逆回滚。
 
-`RenderString`只对精确按钮/换行标记分支，未知尖括号按普通字形绘制。`ReadItemDoc`在VA `0x154508..0x154554`经`GetNextWord`、长度分配、`strcpy`保存整条引号文本；`GetNextWord`在`0x153070..0x1530c8`逐字节复制至下一双引号。`RenderUiDoc`经`PrintItemDocDescription`在`0x14d698`直接调用`RenderString`，没有`Skip`预处理。因此文档的`<Skip>`为显示省略标记，译为`<略>`；`<GATE OPEN>`和韩文标题同样属于显示文本。
+### 道具与文档关联（Verified 有限调查）
 
-这不是放开全部标签：`assets/literal-text-fields.json`按原ISO hash、字段ID、源hash及原token序列逐项放行。locale只提供对应译文；`<BR>`、按钮、printf、未知标签的默认保护不变。乱序、额外标签、换源和伪造例外均报错。
+`NAME` 同时用于显示与内部查找，关联范围涵盖 ITEM 定义、两份 DOCUMENT、EVENT `ITEM_LIST` / `DOCUMENT`、VAMPIRE 掉落、场景 SCR `MAP_ITEM`、SCN 及 ELF 镜像。RES 调查共确认 113 个规范名称与 99 个完整 SCN 键（72 种名称），全部映射到已知定义。
 
-原文文档有92个TEXT，英文版扩为107个；同槽英文配对只适用于保持字段偏移的脚本，文档须按ITEM块配对。此陷阱已有合成测试。
+SCN 已识别的局部模式为 `68 00 + name[32] + GEO文件名[32]`（部分 NUL 后残留旧填充，可写范围仅到原终止符，不扩为 32 字节；完整 SCN 语法仍为 **Unverified**）。最终容量由 `linked_names.py` 合并 SCR、SCN 与 ELF 后取最小值。
 
-## 主菜单两态缩放 — Verified 静态稳态路径
+### 尖括号内的自然语言（Verified 静态链）
 
-`RenderLogo` 位于 VA `0x137720..0x137c7c`。未选中分支 `0x137c1c..0x137c48` 调用 `RenderImage`：UV 为 `[53,128+24*i,126,23]`，目标为 `[226,290+28*i,186,30]`。`0x137a8c/0x137a90` 核对两种 Y 起点；参数立即数与调用字节由 `tools/inspect_menu_layout.py` 重新绑定原盘验证。
+`RenderString` 仅对精确按钮/换行标记分支，未知尖括号按普通字形渲染。`ReadItemDoc`（VA `0x154508..0x154554`）经 `GetNextWord`（`0x153070..0x1530c8`）逐字节复制到下一双引号，`RenderUiDoc` 经 `PrintItemDocDescription`（`0x14d698`）直接调用 `RenderString`，无 `Skip` 预处理。因此文档中的 `<Skip>` 是可见省略标记（译为 `<略>`），`<GATE OPEN>` 与韩文标题同理。白名单由 `assets/literal-text-fields.json` 按原 ISO 哈希、字段 ID、源哈希与原 token 序列逐项放行，不放宽 `<BR>`、按钮、printf 等默认保护。
 
-`SetupLogo` 在 `0x13871c/0x138730/0x138744/0x138758` 创建四个 `LOGO_*_ACTIVE` 精灵；`RES/SYSTEM.RES:UIDEF.SCR` 的这四个定义均使用 `[231,128+24*i,229,23]`，显示为 `[147,290+28*i,343,30]`。UIDEF SHA-256 为 `af6925c14d5b29107d16af22e2a3145a381f7e6acad1763cde29245db8c86c0f`。
+原版文档有 92 个 `TEXT`，上游英文版扩充为 107 个，因此文档须按 ITEM 块配对，不可按字节偏移混配。
 
-所以两态 Y 缩放都为 `30/23`，高亮 X 缩放 `(343/229)/(186/126)` 仅高约 1.46%，不是此前中文高亮字缩水约三成的原因。原生图集中原英文字形两态近似等大；修复不更改代码或 UID 矩形。转换动画另有宽高更新分支，此结论限定稳态布局，不声称已执行动画或游戏。
+## 场景 ALIAS、图片与高清体系
+
+### 场景 ALIAS（Verified / High-confidence deduction）
+
+场景 `ROOM_SPECIFIC` 段中的 `ALIAS ROOMxx "韩文"` 共 142 个显示字段。`ReadSceneDef` 在 `0x160DC4` 调用 `ReadRoomSpecific` 解析房间键与引号字符串（非资源路径）。将其纳入译文可消除字库替换后房间标签乱码；引号内容对应截图中的房间名属于高置信推断（不把 `RenderUiPlay` 的玩家名绘制误作房间名证据）。
+
+### 全盘图片闭包与主菜单两态缩放（Verified 静态稳态路径）
+
+全盘 1,140 张源 TIM2 / 2,634 个物理引用已完成分类，全盘审查与 locale 安装清单分离，同名、多光照及 `_C` 变体闭合校验（详见 [ARTWORK_AUDIT.md](docs/ARTWORK_AUDIT.md)）。
+
+主菜单两态缩放经 `tools/inspect_menu_layout.py` 绑定原盘核对：
+
+- `RenderLogo`（VA `0x137720..0x137c7c`）未选中分支（`0x137c1c..0x137c48`）调用 `RenderImage`：UV `[53, 128+24*i, 126, 23]` → 目标 `[226, 290+28*i, 186, 30]`（`0x137a8c`/`0x137a90` 核对两种 Y 起点）。
+- `SetupLogo`（`0x13871c`/`0x138730`/`0x138744`/`0x138758`）创建四个 `LOGO_*_ACTIVE` 精灵，`RES/SYSTEM.RES:UIDEF.SCR`（SHA-256 `af6925c14d5b29107d16af22e2a3145a381f7e6acad1763cde29245db8c86c0f`）定义 UV `[231, 128+24*i, 229, 23]` → 显示 `[147, 290+28*i, 343, 30]`。
+- 两态 Y 缩放均为 `30/23`，高亮 X 缩放仅高约 `1.46%`（`(343/229)/(186/126)`），修复无需修改代码或 UID 矩形（结论限定稳态布局）。
 
 ```powershell
 python -X utf8 tools/inspect_menu_layout.py --iso "[full2]미스틱 나이츠(K).iso"
 ```
 
-## 后续验收与实施
+### 历次图片修订与运行画面反馈
 
-全文源数据和离线构建验收与玩家验收分开。菜单中文反馈不替代对白推进、文档分页、名称查找、网络输入和存读档兼容。正式发布须有完整流程和发行包验证记录；构建命令保持测试版身份，不自动启动游戏。
+- **运行画面反馈（2026-11-06）**：核实 `RenderLogo` 与 `RenderTexture` 实际 UV——START `[2, 226, 194, 30]`、胶囊蓝/橙中心 X 为 `57` / `166`、人物中心 Y 为 `110.5 + 30i`。完整根因、异名漏译补全、HD 字库取样框与 CLUT16 显式 TEXA 分别见 [RUNTIME_IMAGE_FEEDBACK.md](docs/RUNTIME_IMAGE_FEEDBACK.md)、[HD_FONT_SAMPLING.md](docs/HD_FONT_SAMPLING.md) 与 [HD_PALETTE_PROFILES.md](docs/HD_PALETTE_PROFILES.md)。
+- **e97f 完整构图重绘**：8 张菜单/门板采用新字稿、完整物理印字面与原 CLUT 候选 alpha 约束（含 3 个淡色实验室重复铭文字段），详见 [IMAGE_FEEDBACK_E97F.md](docs/IMAGE_FEEDBACK_E97F.md)。
+- **历史图片修复记录（2026-11-05）**：MEMCARD U204/U208 同 UV 比例（原核心 13/13 vs 旧中文字图 9/14）修正、主菜单字稿恢复（SHA `5722e3435eb105fcf4b05b69a0b15b1d48b39b4ac8dcaeee684503f72aadf826`）及后续四块 119×16 无字内床重建、NoSignal 与 G329 连续照明恢复、6 张 EXIT 变体（18 引用）补入等历史演进，分别记录在 [ARTWORK_REVIEW.md](docs/ARTWORK_REVIEW.md) 与 [HD_TEXTURES.md](docs/HD_TEXTURES.md)。
 
-## 反馈复核：字体与原材质（2026-11-05）
+### 同稿高清图字与外部高清包（2026-11-07）
 
-**Verified**：MEMCARD 的 U204/U208 以相同 UV 比例渲染两词；原盘核心高度 13/13，旧中文字图 9/14。8 张相关图、27 引用及阴影态已成对注册，保留 O/X 和其他图文。主菜单恢复原先已采用的字稿（SHA `5722e3435eb105fcf4b05b69a0b15b1d48b39b4ac8dcaeee684503f72aadf826`），只调整字格、共用游/戏字形、透明旧字床与实际量化后中心；没有采用粗块二值化否定稿。完整 16px 字格共用抗锯齿 alpha；RGBA 阈值下的核心可能相差 1px，不把阈值测量冒充美术验收。
+- **整组分类与同稿重绘**：核对全盘 1,140 TIM2 / 2,634 引用，7,754 个未改材质保留外部原 DDS；外部包中的原图字/字体捕获组先整体退役，再由当前高清字库与 195 源同稿高清图字接管，不再保留早期的 180 张原生文字回退。
+- **完整调色板与精确采样**：`hd_palette_variants.py` 独立恢复捕获文件名中的完整 CLUT（CLUT16 按真实 1024B 哈希校验搜索到的 TEXA 候选），并将 4 组共享旧索引在汉化后正确分裂为新键。`hd_image_localization.py` 将高分字稿投影到 4×4 RGBA 单元，使 16 样本之和严格等于当前原生汉化值 × 16，编辑区外高清像素保持原字节。异版英文 UI 需提供显式来源映射而非仅按 palette 配对。详见 [HD_LOCALIZATION.md](docs/HD_LOCALIZATION.md) 与 [EXTERNAL_HD_PORT.md](docs/EXTERNAL_HD_PORT.md)（含 PSMCT32 的 8 个匹配键）。
 
-**Verified**：NoSignal 的两个照明变体和 G329 的蓝色矩形来自旧汉化，不是原图。新稿从各自原图恢复连续照明，仅在原字/新字笔画联合掩码内改索引。另两类原本有黑标签的门保留其原标签。6 张被错误分类的 EXIT 变体补入 18 引用（不按同文件名假定闭包）；模糊小字仍保留。
+## 即时演算过场字幕与可选运行补丁
 
-正文高清与菜单高清按固定 PCSX2 v2.9.155 源码行为独立实现，文件键、原始 alpha 与实际加载边界见 [HD_TEXTURES.md](docs/HD_TEXTURES.md)。
+- **过场字幕**：原盘引擎保留了未完成的 `CAPTION` 读取脚手架，但缺少执行与绘制逻辑。可选的同尺寸脚本编译与守卫式绘制钩子详见 [CUTSCENE_SUBTITLES.md](docs/CUTSCENE_SUBTITLES.md)；2026-11-06 听审回填（5 场景 10 条字幕）及 C005 容量守卫见 [SUBTITLE_LISTENING_20261106.md](docs/SUBTITLE_LISTENING_20261106.md)。
+- **可选宽屏与金手指**：配方位于 `assets/runtime-patches.json`，实现与译名分离。本盘原 ELF 的 PCSX2 XOR CRC 为 `2383B74A`（不同于上游参考的 `83B9AE36`），中文 ELF 亦须每次重算。三项宽屏系数沿用 Arapapa 公开地址/数值并核对原指令，其余三组金手指（右摇杆反转、无限子弹、无限生命）依据本盘函数独立定位，仅输出为可选 PNACH。16 种开关组合回滚、1,792 个水平轴夹具、10,752 个纵轴夹具、50 个消耗/受伤存储夹具及投影比例均已通过离线测试，详见 [RUNTIME_PATCHES.md](docs/RUNTIME_PATCHES.md)。
 
-## 主菜单完整内床恢复（后续修正）
+## 上游参考
 
-此前前景字稿恢复后，仍保留左右原材质内嵌的字形状暗纹。该结果没有满足玩家的无残留要求。当前采用四块完整119×16无字内床，而不是原[299,129,98,21]里的亮字面遮罩。四床之外的索引与前版逐字节一致，原端帽、边框、外部火光、标题、普通态、START保持。高清配方的12个彩色前景RLE图层不变，只更新base_delta及来源键；因此“只修背景”有独立字节证据。
-# 运行画面反馈补充
-
-本次已核实实际 `RenderLogo` 和 `RenderTexture` UV：START `[2,226,194,30]`、胶囊蓝/橙中心 X57/166，人物中心 Y110.5+30i。旧布局错误、原始暗影、同名扫描漏项及保护样本见 [RUNTIME_IMAGE_FEEDBACK.md](docs/RUNTIME_IMAGE_FEEDBACK.md)。HD 字库实际取样框和 CLUT16 显式 TEXA 分别见 [HD_FONT_SAMPLING.md](docs/HD_FONT_SAMPLING.md)、[HD_PALETTE_PROFILES.md](docs/HD_PALETTE_PROFILES.md)。
-
-原生过场已有未完成 CAPTION 读取脚手架，但缺执行/绘制；可选同尺寸脚本编译和守卫式绘制钩子的源锚点、回放边界及草稿门控见 [CUTSCENE_SUBTITLES.md](docs/CUTSCENE_SUBTITLES.md)。最新听审回填及C005容量守卫见[本次记录](docs/SUBTITLE_LISTENING_20261106.md)：显式构建5场景10条字幕，实际同步尚待玩家检查。
-# 高清图字完整调色板与精确采样
-
-`hd_palette_variants.py`独立恢复捕获文件名中的完整CLUT，CLUT16按真实1024B hash验证搜索到的TEXA候选，不能从旧图已用颜色拟合调色板；共享旧索引在汉化后可分裂。`hd_image_localization.py`将实际高分字稿投影到有界RGBA单元，16样本和严格等于当前原生汉化值×16，编辑区外HD像素保持。该合同不等于双线性/GS实际运行验收。异版英文UI必须提供显式来源映射而非只按palette配对。详见[HD_LOCALIZATION.md](docs/HD_LOCALIZATION.md)。
+参考了 Jeremy DeCola 的 [Mystic Nights Translation](https://github.com/jeremydecola/Mystic-Nights-Translation)（提交 `d58734cccf29b702330d131ea981de45512d3b76`）的对白/道具/文档资源定位与历史故障说明。本项目独立验证了 RES 结构、韩文字节编码、文档镜像、道具引用与字体实现，构建直接基于韩版原盘，未套用上游完整 ELF、网络服务器修改或全资源覆盖。
