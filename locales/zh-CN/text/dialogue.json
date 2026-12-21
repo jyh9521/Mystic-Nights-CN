@@ -1801,7 +1801,7 @@
       "line": 659,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（这就是“合成反应器”啊。）",
+      "target": "（这就是“合成反应器”啊）",
       "status": "draft",
       "batch": "opening-2f"
     },
@@ -1991,7 +1991,7 @@
       "line": 750,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（那么，接下来…？）",
+      "target": "（那么，接下来……？）",
       "status": "draft",
       "batch": "opening-2f"
     },
@@ -2086,7 +2086,7 @@
       "line": 831,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（这里应该安全了。去接詹妮弗吧。）",
+      "target": "（这里应该安全了。去接詹妮弗吧）",
       "status": "draft",
       "batch": "opening-2f"
     },
@@ -2428,7 +2428,7 @@
       "line": 992,
       "role": "display",
       "text_type": "dialogue",
-      "target": "不……不是的。乘地下一层的VIP电梯，应该就能回到地面。",
+      "target": "不……不是的。乘地下一层的贵宾电梯，应该就能回到地面。",
       "status": "draft",
       "batch": "full-text"
     },
@@ -2523,7 +2523,7 @@
       "line": 1000,
       "role": "display",
       "text_type": "dialogue",
-      "target": "那得抓紧了。请先带我们去VIP电梯吧。",
+      "target": "那得抓紧了。请先带我们去贵宾电梯吧。",
       "status": "draft",
       "batch": "full-text"
     },
@@ -2922,7 +2922,7 @@
       "line": 1108,
       "role": "display",
       "text_type": "dialogue",
-      "target": "我们可以从地下一层的VIP电梯，或地下七层的遗迹出去。",
+      "target": "我们可以从地下一层的贵宾电梯，或地下七层的遗迹出去。",
       "status": "draft",
       "batch": "full-text"
     },
@@ -2941,7 +2941,7 @@
       "line": 1109,
       "role": "display",
       "text_type": "dialogue",
-      "target": "先去近一点的VIP电梯看看吧。",
+      "target": "先去近一点的贵宾电梯看看吧。",
       "status": "draft",
       "batch": "full-text"
     },
@@ -3397,7 +3397,7 @@
       "line": 1329,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（系统全都关了……先把大家叫过来吧。）",
+      "target": "（系统全都关了……先把大家叫过来吧）",
       "status": "draft",
       "batch": "full-text"
     },
@@ -3872,12 +3872,12 @@
       "line": 1514,
       "role": "display",
       "text_type": "system_message",
-      "target": "--<正在访问主控室动力系统…>--",
+      "target": "--<正在访问主控室动力系统……>--",
       "status": "draft",
       "literal_token_translations": [
         {
           "source": "<메인통제실 동력 시스템 접근 중...>",
-          "target": "<正在访问主控室动力系统…>"
+          "target": "<正在访问主控室动力系统……>"
         }
       ],
       "batch": "full-text"
@@ -4467,7 +4467,7 @@
       "line": 1867,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（用不稳定元素制成的金属……也许和怪物有关。）",
+      "target": "（用不稳定元素制成的金属……也许和怪物有关）",
       "status": "draft",
       "batch": "full-text"
     },
@@ -6614,7 +6614,7 @@
       "line": 3000,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（嗯……这是哪里？看看……上面写着“避难区”。）",
+      "target": "（嗯……这是哪里？看看……上面写着“避难区”）",
       "status": "draft",
       "batch": "full-text"
     },
@@ -7317,7 +7317,7 @@
       "line": 3310,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（锁住了。到处都是打不开的门。）",
+      "target": "（锁住了。到处都是打不开的门）",
       "status": "draft",
       "batch": "full-text"
     },
@@ -7963,7 +7963,7 @@
       "line": 3545,
       "role": "display",
       "text_type": "dialogue",
-      "target": "可怜的弗兰克…",
+      "target": "可怜的弗兰克……",
       "status": "draft",
       "batch": "full-text"
     },
@@ -8191,7 +8191,7 @@
       "line": 3658,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（这里也没吸血鬼……先让大家在这里歇一会儿吧。）",
+      "target": "（这里也没吸血鬼……先让大家在这里歇一会儿吧）",
       "status": "draft",
       "batch": "full-text"
     },
@@ -8856,7 +8856,7 @@
       "line": 3924,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（之前好像经过了一台同样的机器。这里已经通电了。）",
+      "target": "（之前好像经过了一台同样的机器。这里已经通电了）",
       "status": "draft",
       "batch": "full-text"
     },
@@ -9594,7 +9594,7 @@
       "line": 4157,
       "role": "display",
       "text_type": "dialogue",
-      "target": "然后去服务器控制室，把所有服务器启动，密码门就会打开。",
+      "target": "然后去主机控制室，把所有服务器启动，密码门就会打开。",
       "status": "draft",
       "batch": "full-text"
     },
@@ -9898,7 +9898,7 @@
       "line": 4323,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（这里是……？上面写着“密码门”。）",
+      "target": "（这里是……？上面写着“密码门”）",
       "status": "draft",
       "batch": "full-text"
     },
@@ -10005,7 +10005,7 @@
       "line": 4411,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（这里是……？好像是“武器研究室入口”。）",
+      "target": "（这里是……？好像是“武器研究室入口”）",
       "status": "draft",
       "batch": "full-text"
     },
@@ -10499,7 +10499,7 @@
       "line": 4664,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（这里就是密码控制室吗……把大家带来吧。）",
+      "target": "（这里就是密码控制室吗……把大家带来吧）",
       "status": "draft",
       "batch": "full-text"
     },
@@ -11613,7 +11613,7 @@
       "line": 5159,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（前面应该还有很多刚才那种强大的怪物。最好去武器研究室找更强的武器。）",
+      "target": "（前面应该还有很多刚才那种强大的怪物。最好去武器研究室找更强的武器）",
       "status": "draft",
       "batch": "full-text"
     },
@@ -13703,7 +13703,7 @@
       "line": 6007,
       "role": "display",
       "text_type": "dialogue",
-      "target": "嗯？已经出来了…",
+      "target": "嗯？已经出来了……",
       "status": "draft",
       "batch": "full-text"
     },
@@ -17396,7 +17396,7 @@
       "line": 7716,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（动力缸插错了吗？还是不动。拿回来再试一次吧。）",
+      "target": "（动力缸插错了吗？还是不动。拿回来再试一次吧）",
       "status": "draft",
       "batch": "full-text"
     },
@@ -17567,7 +17567,7 @@
       "line": 7813,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（就得找到生长激素保管室。嗯……需要艾伦帮忙。）",
+      "target": "（就得找到生长激素保管室。嗯……需要艾伦帮忙）",
       "status": "draft",
       "batch": "full-text"
     },
@@ -17833,7 +17833,7 @@
       "line": 7948,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（锁着……好像需要门卡。）",
+      "target": "（锁着……好像需要门卡）",
       "status": "draft",
       "batch": "full-text"
     },
@@ -18897,7 +18897,7 @@
       "line": 8440,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（走得太远了。得先去找被困的同伴们。）",
+      "target": "（走得太远了。得先去找被困的同伴们）",
       "status": "draft",
       "batch": "full-text"
     },
@@ -22146,7 +22146,7 @@
       "line": 9448,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（艾伦……我没能相信你。对不起。）",
+      "target": "（艾伦……我没能相信你。对不起）",
       "status": "draft",
       "batch": "full-text"
     },
@@ -22298,7 +22298,7 @@
       "line": 9495,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（呜……我竟亲手杀了他们两个。）",
+      "target": "（呜……我竟亲手杀了他们两个）",
       "status": "draft",
       "batch": "full-text"
     },
@@ -22355,7 +22355,7 @@
       "line": 9507,
       "role": "display",
       "text_type": "dialogue",
-      "target": "（呜……我竟亲手杀了他们两个。）",
+      "target": "（呜……我竟亲手杀了他们两个）",
       "status": "draft",
       "batch": "full-text"
     },
@@ -22507,7 +22507,7 @@
       "line": 9603,
       "role": "display",
       "text_type": "dialogue",
-      "target": "可是…",
+      "target": "可是……",
       "status": "draft",
       "batch": "full-text"
     },

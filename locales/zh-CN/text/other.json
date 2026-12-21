@@ -430,7 +430,7 @@
       "line": 56,
       "role": "display",
       "text_type": "ui_label",
-      "target": "主控制室",
+      "target": "主控室",
       "status": "draft"
     },
     {
@@ -448,7 +448,7 @@
       "line": 57,
       "role": "display",
       "text_type": "ui_label",
-      "target": "控制室附室",
+      "target": "主控室附属室",
       "status": "draft"
     },
     {
@@ -1150,7 +1150,7 @@
       "line": 43,
       "role": "display",
       "text_type": "ui_label",
-      "target": "代码室",
+      "target": "密码室",
       "status": "draft"
     },
     {
@@ -1168,7 +1168,7 @@
       "line": 44,
       "role": "display",
       "text_type": "ui_label",
-      "target": "代码室",
+      "target": "密码室",
       "status": "draft"
     },
     {
