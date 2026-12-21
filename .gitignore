@@ -133,3 +133,4 @@ decompiled/
 # Shared localization requirements are versioned with project documentation.
 !/AGENTS.md
 !/docs/LOCALIZATION_STANDARD.md
+*.egg-info/
