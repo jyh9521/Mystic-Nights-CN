@@ -12,7 +12,6 @@ import re
 import tempfile
 import zipfile
 
-import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 
 from _bootstrap import ROOT
@@ -115,8 +114,9 @@ def build(args):
             info=_replacement_info(payload,state)
             if tim2_replacement_identity(payload,clut16_texa=state)['filename']!=job['filename']:
                 raise ValueError('HD comparison file does not use the same complete native palette key')
-            indices=np.frombuffer(payload,dtype=np.uint8,count=info.width*info.height,offset=info.pixel_offset).reshape(info.height,info.width)
-            native=Image.fromarray(np.asarray(info.palette,dtype=np.uint8)[indices])
+            table=[bytes(c) for c in info.palette]
+            span=memoryview(payload)[info.pixel_offset:info.pixel_offset+info.width*info.height]
+            native=Image.frombytes('RGBA',(info.width,info.height),b''.join(table[i] for i in span))
             media=source_rows[job['filename']];path=package/media['path'];before_hd=identity(path)
             if before_hd!={k:media['file'][k] for k in ('size','sha256')}:raise ValueError('Actual delivered HD PNG changed')
             with Image.open(path) as im:im.load();hd=im.convert('RGBA')

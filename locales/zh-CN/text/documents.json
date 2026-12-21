@@ -21,7 +21,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "opening-documents"
+      "batch": "opening-documents",
+      "text_role": "other"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000001ed",
@@ -43,7 +44,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "opening-documents"
+      "batch": "opening-documents",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@0000032f",
@@ -65,7 +67,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "opening-documents"
+      "batch": "opening-documents",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00000478",
@@ -87,7 +90,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "opening-documents"
+      "batch": "opening-documents",
+      "text_role": "dialogue"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@0000060c",
@@ -109,7 +113,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "opening-documents"
+      "batch": "opening-documents",
+      "text_role": "other"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000006c2",
@@ -131,7 +136,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "opening-documents"
+      "batch": "opening-documents",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000007b9",
@@ -153,7 +159,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "opening-documents"
+      "batch": "opening-documents",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00000925",
@@ -175,7 +182,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "opening-documents"
+      "batch": "opening-documents",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000009fd",
@@ -197,7 +205,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "opening-documents"
+      "batch": "opening-documents",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00000a7b",
@@ -219,7 +228,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "opening-documents"
+      "batch": "opening-documents",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00000b71",
@@ -236,12 +246,22 @@
       "line": 45,
       "role": "display",
       "text_type": "document",
-      "target": "<BR>--> 正在分析数据……<BR>--> 反应时间：11.24秒<BR>--> 正在分析结果……<BR>--> 正在检索对比数据……<BR>--> 分析完毕。<BR><BR>细胞分裂速度达到人类细胞的23倍，并出现了可阻止细胞衰老、使其持续分裂的端粒酶。",
+      "target": "<BR>--> 正在分析数据……<BR>--> 反应时间：11.24秒<BR>--> 正在分析结果……<BR>--> 正在检索对比数据……<BR>--> 分析完毕<BR><BR>细胞分裂速度达到人类细胞的23倍，并出现了可阻止细胞衰老、使其持续分裂的端粒酶。",
       "status": "draft",
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "opening-documents"
+      "batch": "opening-documents",
+      "text_spans": [
+        {
+          "text": "<BR>--> 正在分析数据……<BR>--> 反应时间：11.24秒<BR>--> 正在分析结果……<BR>--> 正在检索对比数据……<BR>--> 分析完毕",
+          "text_role": "other"
+        },
+        {
+          "text": "<BR><BR>细胞分裂速度达到人类细胞的23倍，并出现了可阻止细胞衰老、使其持续分裂的端粒酶。",
+          "text_role": "story"
+        }
+      ]
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00000ca1",
@@ -263,7 +283,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "opening-documents"
+      "batch": "opening-documents",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00000d4c",
@@ -285,7 +306,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00000f18",
@@ -307,7 +329,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00000fc3",
@@ -329,7 +352,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000010dc",
@@ -351,7 +375,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000011c9",
@@ -373,7 +398,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000012d6",
@@ -395,7 +421,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@0000145b",
@@ -417,7 +444,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00001663",
@@ -439,7 +467,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@0000177f",
@@ -461,7 +490,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00001868",
@@ -483,7 +513,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000019e5",
@@ -505,7 +536,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00001b36",
@@ -522,7 +554,7 @@
       "line": 96,
       "role": "display",
       "text_type": "document",
-      "target": "<密码系统设置><BR><BR>B1密码每周自动重设。<BR>B2密码每隔一天自动重设。<BR>B3密码每天自动重设。<BR>B4密码每12小时自动重设。<BR>B5密码每6小时自动重设。<BR>B6密码每2小时自动重设。<BR>（数据棒等级以No.楼层数表示）",
+      "target": "<密码系统设置><BR><BR>B1密码每周自动重设<BR>B2密码每隔一天自动重设<BR>B3密码每天自动重设<BR>B4密码每12小时自动重设<BR>B5密码每6小时自动重设<BR>B6密码每2小时自动重设<BR>（数据棒等级以No.楼层数表示）",
       "status": "draft",
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
@@ -533,7 +565,8 @@
           "target": "<密码系统设置>"
         }
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "other"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00001cdd",
@@ -555,7 +588,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "dialogue"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00001e4e",
@@ -577,7 +611,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00001f16",
@@ -599,7 +634,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00002074",
@@ -621,7 +657,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "dialogue"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00002194",
@@ -643,7 +680,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "dialogue"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00002327",
@@ -665,7 +703,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00002410",
@@ -687,7 +726,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00002637",
@@ -709,7 +749,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "dialogue"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@0000279c",
@@ -731,7 +772,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "dialogue"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@0000292b",
@@ -753,7 +795,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00002ab1",
@@ -775,7 +818,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00002c8a",
@@ -797,7 +841,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00002df8",
@@ -819,7 +864,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00002ecf",
@@ -847,7 +893,8 @@
           "target": "<吸血鬼凶暴性报告>"
         }
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00002fb1",
@@ -875,7 +922,8 @@
           "source": "<Skip>",
           "target": "<略>"
         }
-      ]
+      ],
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00003068",
@@ -907,7 +955,8 @@
           "target": "<略>"
         }
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000031d1",
@@ -929,7 +978,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000032fa",
@@ -946,12 +996,22 @@
       "line": 164,
       "role": "display",
       "text_type": "document",
-      "target": "<BR><BR>其智力也高于一般种类，并有绝不放弃既定目标的执着。由于这类实验体极难控制，生体实验受到严格限制。我们决定将这一新种命名为“吸血鬼领主”。<BR><BR>-> 远古吸血鬼<BR>数据检索错误。<BR>已于04.20删除。",
+      "target": "<BR><BR>其智力也高于一般种类，并有绝不放弃既定目标的执着。由于这类实验体极难控制，生体实验受到严格限制。我们决定将这一新种命名为“吸血鬼领主”。<BR><BR>-> 远古吸血鬼<BR>数据检索错误<BR>已于04.20删除",
       "status": "draft",
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_spans": [
+        {
+          "text": "<BR><BR>其智力也高于一般种类，并有绝不放弃既定目标的执着。由于这类实验体极难控制，生体实验受到严格限制。我们决定将这一新种命名为“吸血鬼领主”。",
+          "text_role": "story"
+        },
+        {
+          "text": "<BR><BR>-> 远古吸血鬼<BR>数据检索错误<BR>已于04.20删除",
+          "text_role": "other"
+        }
+      ]
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@0000347d",
@@ -973,7 +1033,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00003609",
@@ -995,7 +1056,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000036cc",
@@ -1017,7 +1079,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00003827",
@@ -1039,7 +1102,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000038fa",
@@ -1061,7 +1125,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00003ab4",
@@ -1083,7 +1148,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "other"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00003bda",
@@ -1100,12 +1166,13 @@
       "line": 193,
       "role": "display",
       "text_type": "document",
-      "target": "<BR><BR>化学工程：贝姬·基顿(Vecchi Kitten)<BR>生物工程：巴斯特·麦克(Buster Mac)<BR>生物工程：凯尔·哈斯克尔(Kyle Haskell)<BR><BR>-> 读取中……<BR>->无法检索数据。",
+      "target": "<BR><BR>化学工程：贝姬·基顿(Vecchi Kitten)<BR>生物工程：巴斯特·麦克(Buster Mac)<BR>生物工程：凯尔·哈斯克尔(Kyle Haskell)<BR><BR>-> 读取中……<BR>->无法检索数据",
       "status": "draft",
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "other"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00003cd3",
@@ -1127,7 +1194,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00003db4",
@@ -1149,7 +1217,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00003f5a",
@@ -1171,7 +1240,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00004078",
@@ -1193,7 +1263,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000041aa",
@@ -1215,7 +1286,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@0000429b",
@@ -1237,7 +1309,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@0000443b",
@@ -1259,7 +1332,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00004575",
@@ -1281,7 +1355,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000046ee",
@@ -1303,7 +1378,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00004865",
@@ -1325,7 +1401,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00004908",
@@ -1347,7 +1424,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000049f7",
@@ -1369,7 +1447,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00004b48",
@@ -1391,7 +1470,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00004c00",
@@ -1413,7 +1493,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00004d35",
@@ -1435,7 +1516,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00004e8b",
@@ -1457,7 +1539,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00004fed",
@@ -1479,7 +1562,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000050ef",
@@ -1501,7 +1585,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00005243",
@@ -1523,7 +1608,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000052f4",
@@ -1545,7 +1631,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00005466",
@@ -1567,7 +1654,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "other"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00005546",
@@ -1589,7 +1677,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000056ec",
@@ -1611,7 +1700,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00005863",
@@ -1633,7 +1723,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000059ac",
@@ -1655,7 +1746,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00005b06",
@@ -1672,12 +1764,13 @@
       "line": 282,
       "role": "display",
       "text_type": "document",
-      "target": "主动力由2间主动力室和2间辅助动力室提供。启动动力时，必须按照以下规则，向各动力室装入幼虫缸。",
+      "target": "主动力由2间主动力室和2间辅助动力室提供，启动动力时，必须按照以下规则，向各动力室装入幼虫缸。",
       "status": "draft",
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "other"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00005bb7",
@@ -1699,7 +1792,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "other"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00005cc8",
@@ -1721,7 +1815,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "dialogue"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00005e32",
@@ -1743,7 +1838,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "dialogue"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00005fbe",
@@ -1765,7 +1861,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "other"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000060fe",
@@ -1787,7 +1884,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "other"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000061ab",
@@ -1809,7 +1907,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00006357",
@@ -1831,7 +1930,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00006470",
@@ -1853,7 +1953,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000065d0",
@@ -1875,7 +1976,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00006730",
@@ -1897,7 +1999,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@000068a6",
@@ -1919,7 +2022,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "other"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@0000699c",
@@ -1941,7 +2045,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "other"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00006a92",
@@ -1963,7 +2068,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "other"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00006b7e",
@@ -1985,7 +2091,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "other"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00006c81",
@@ -2007,7 +2114,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "other"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00006d84",
@@ -2029,7 +2137,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "other"
     },
     {
       "id": "RES/UI/ITEM.RES:DOCUMENT.SCR@00006e86",
@@ -2051,7 +2160,8 @@
       "mirrored_resources": [
         "RES/UI/DOCUMENT.RES"
       ],
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "dialogue"
     }
   ]
 }

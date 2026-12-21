@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from PIL import Image, ImageDraw
-import numpy as np
 
 
 def display_pixels(raw, *, cell=16):
@@ -13,15 +12,17 @@ def display_pixels(raw, *, cell=16):
     """
     if raw.mode != 'RGBA' or type(cell) is not int or cell<1:
         raise ValueError('RGBA input and positive integer checker cell required')
-    pixels=np.asarray(raw).copy()
-    pixels[:,:,3]=np.minimum(pixels[:,:,3].astype(np.uint16)*2,255).astype(np.uint8)
-    yy,xx=np.indices((raw.height,raw.width))
-    shade=np.where((xx//cell+yy//cell)%2,36,26).astype(np.uint8)
-    background=np.empty((raw.height,raw.width,4),dtype=np.uint8)
-    background[:,:,:3]=shade[:,:,None];background[:,:,3]=255
-    result=Image.fromarray(background)
-    result.alpha_composite(Image.fromarray(pixels))
-    return result.convert('RGB')
+    r, g, b, a = raw.split()
+    adjusted = Image.merge('RGBA', (r, g, b, a.point([min(i * 2, 255) for i in range(256)])))
+    w, h = raw.size
+    dark = b'\x1a\x1a\x1a\xff' * cell
+    light = b'\x24\x24\x24\xff' * cell
+    blocks = (w + cell - 1) // cell
+    even_row = b''.join(light if bx % 2 else dark for bx in range(blocks))[:w * 4]
+    odd_row = b''.join(dark if bx % 2 else light for bx in range(blocks))[:w * 4]
+    background = Image.frombytes('RGBA', (w, h), b''.join(odd_row if (y // cell) % 2 else even_row for y in range(h)))
+    background.alpha_composite(adjusted)
+    return background.convert('RGB')
 
 
 def same_size(native,hd,*,scale=4):

@@ -14,7 +14,7 @@
 - **支持原盘**：韩版 PS2 **SCKA-20055**，精确大小 `1,696,530,432` 字节，SHA-256：
   `4eacce4ea467ade6ac04f7006c216d8ba6504661bc0e3d11ac990eed7e379c3b`
   完整版本清单位于 `assets/game-version.json`，未知版本会被拒绝写入。
-- **运行环境**：Python 3.11+，依赖锁定在 `requirements.txt`。
+- **运行环境**：Python 3.11+，基础构建与核心测试依赖锁定在 `requirements.txt`（未安装可选 `requirements-hd.txt` 时，区域掩码、调色板与对比面板测试仍以纯 Python/Pillow 实跑，仅重度 4× 矩阵投影测试自动 `skipped`；安装 `requirements-hd.txt` 后全部实跑）。
 - **字体来源**：按 revision、URL 和 SHA-256 锁定的 Noto Sans CJK SC Regular（通过 `tools/fetch_font.py` 获取，不依赖本机系统字体）。正文构建不依赖上游英文资源。
 
 ## 标准构建与验证步骤

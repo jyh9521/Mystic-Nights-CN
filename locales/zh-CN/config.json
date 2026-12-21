@@ -23,14 +23,10 @@
   ],
   "title": "诡秘之夜",
   "punctuation": {
-    "conditional_period_types": [
-      "system_message",
-      "item_description"
-    ],
+    "sentence_mode": "logical",
     "terminal_period": "。",
-    "internal_punctuation": "，、；：？！…—（）「」『』“”‘’《》【】,;:?!()[]\"。",
+    "clause_commas": "，,、",
     "alternative_endings": "？！?!…",
-    "conditional_parentheticals": true,
     "enclosure_pairs": [
       [
         "（",
@@ -40,6 +36,19 @@
         "(",
         ")"
       ]
+    ],
+    "role_by_text_type": {
+      "dialogue": "dialogue",
+      "system_message": "other",
+      "item_description": "other",
+      "ui_label": "other",
+      "ui_fragment": "other",
+      "network_dialog": "other",
+      "network_progress": "other"
+    },
+    "require_explicit_role_types": [
+      "document",
+      "cutscene"
     ]
   },
   "network": "network.json",

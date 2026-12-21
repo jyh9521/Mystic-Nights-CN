@@ -19,7 +19,6 @@ from pathlib import Path, PurePosixPath
 import shutil
 import tempfile
 
-import numpy as np
 from PIL import Image
 
 from _bootstrap import ROOT
@@ -117,13 +116,25 @@ def read_native_pair(original, localized, reference):
     return tuple(pair)
 
 
+def _require_numpy():
+    try:
+        import numpy as np
+    except ImportError as exc:
+        raise RuntimeError('optional HD build requires requirements-hd.txt (numpy)') from exc
+    return np
+
+
 def native_rgba(data, palette):
     width, height = int.from_bytes(data[36:38], 'little'), int.from_bytes(data[38:40], 'little')
-    indices = np.frombuffer(data, dtype=np.uint8, count=width*height, offset=64).reshape(height, width)
-    colors = np.asarray(palette, dtype=np.uint8)
-    if colors.shape != (256, 4):
+    if (not isinstance(palette, (list, tuple)) or len(palette) != 256
+            or any(not isinstance(c, (list, tuple)) or len(c) != 4
+                   or any(type(v) is not int or not 0 <= v <= 255 for v in c) for c in palette)):
         raise ValueError('Full exact runtime RGBA palette required')
-    return Image.fromarray(colors[indices])
+    if len(data) < 64 + width * height:
+        raise ValueError('Truncated native TIM2 pixel indices')
+    table = [bytes(c) for c in palette]
+    indices = memoryview(data)[64:64 + width * height]
+    return Image.frombytes('RGBA', (width, height), b''.join(table[i] for i in indices))
 
 
 def load_dds(path):
@@ -153,6 +164,7 @@ def canonical_base(original_bytes, palette, variants, recovered_palettes, source
     if list(palette) == [tuple(c) for c in source_palette]:
         return base, {'kind': 'captured-HD-DDS', 'path': filename, 'sha256': sha256_file(path),
                       'palette_conversion': 'none', 'captured': True}
+    np = _require_numpy()
     source_native = np.asarray(native_rgba(original_bytes, source_palette)).astype(np.int16)
     target_native = np.asarray(native_rgba(original_bytes, palette)).astype(np.int16)
     delta = np.repeat(np.repeat(target_native-source_native, 4, axis=0), 4, axis=1)

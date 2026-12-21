@@ -21,13 +21,71 @@ def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def region_mask(size: tuple[int, int], rectangles: Sequence[Sequence[int]]):
-    import numpy as np
+def _require_numpy():
+    try:
+        import numpy as np
+    except ImportError as exc:
+        raise HdImageLocalizationError('optional HD build requires requirements-hd.txt (numpy)') from exc
+    return np
+
+
+class RegionMask:
+    """Lightweight pure-Python 2D boolean mask with optional NumPy interop."""
+    def __init__(self, shape: tuple[int, ...], cells: bytes):
+        self.shape = tuple(shape)
+        self._cells = cells
+
+    def sum(self) -> int:
+        return sum(self._cells)
+
+    def any(self) -> bool:
+        return any(self._cells)
+
+    def reshape(self, *dims):
+        if len(dims) == 1 and isinstance(dims[0], (tuple, list)):
+            dims = tuple(dims[0])
+        if dims == (-1,):
+            return RegionMask((len(self._cells),), self._cells)
+        raise ValueError('Unsupported RegionMask reshape')
+
+    def __invert__(self):
+        return RegionMask(self.shape, bytes(1 - v for v in self._cells))
+
+    def __and__(self, other):
+        if not isinstance(other, RegionMask) or self.shape != other.shape:
+            raise ValueError('Mismatched RegionMask shapes')
+        return RegionMask(self.shape, bytes(a & b for a, b in zip(self._cells, other._cells)))
+
+    def __or__(self, other):
+        if not isinstance(other, RegionMask) or self.shape != other.shape:
+            raise ValueError('Mismatched RegionMask shapes')
+        return RegionMask(self.shape, bytes(a | b for a, b in zip(self._cells, other._cells)))
+
+    def __len__(self) -> int:
+        return self.shape[0]
+
+    def __iter__(self):
+        if len(self.shape) == 2:
+            height, width = self.shape
+            for y in range(height):
+                start = y * width
+                yield [bool(v) for v in self._cells[start:start + width]]
+        else:
+            for v in self._cells:
+                yield bool(v)
+
+    def __array__(self, dtype=None):
+        np = _require_numpy()
+        arr = np.frombuffer(self._cells, dtype=np.bool_).reshape(self.shape)
+        return arr.astype(dtype) if dtype is not None else arr
+
+
+def region_mask(size: tuple[int, int], rectangles: Sequence[Sequence[int]]) -> RegionMask:
     width, height = size
     if (type(width) is not int or type(height) is not int or min(width, height) < 1
             or not isinstance(rectangles, (tuple, list)) or not rectangles):
         raise HdImageLocalizationError('Native dimensions and nonempty rectangles required')
-    mask = np.zeros((height, width), dtype=bool)
+    cells = bytearray(width * height)
     for value in rectangles:
         if (not isinstance(value, (tuple, list)) or len(value) != 4
                 or any(type(v) is not int for v in value)):
@@ -35,8 +93,11 @@ def region_mask(size: tuple[int, int], rectangles: Sequence[Sequence[int]]):
         x, y, w, h = value
         if x < 0 or y < 0 or w < 1 or h < 1 or x+w > width or y+h > height:
             raise HdImageLocalizationError('Text region outside native artwork')
-        mask[y:y+h, x:x+w] = True
-    return mask
+        row_fill = b'\x01' * w
+        for row in range(y, y + h):
+            start = row * width + x
+            cells[start:start + w] = row_fill
+    return RegionMask((height, width), bytes(cells))
 
 
 def _blocks(pixels, scale):
@@ -56,7 +117,7 @@ def _project_bytes(detail, target):
     Scalar-channel projection onto [0,255]^16 intersected with one sum plane.
     Stable largest-remainder quantization preserves the exact integer sum.
     """
-    import numpy as np
+    np = _require_numpy()
     count, samples = detail.shape
     desired = target.astype(np.int32) * samples
     values = detail.astype(np.float64)
@@ -86,7 +147,7 @@ def _project_bytes(detail, target):
 
 def sample_native(image, scale=4):
     """Return exact integer BOX averages; reject fractional means if requested by caller."""
-    import numpy as np
+    np = _require_numpy()
     from PIL import Image
     if type(scale) is not int or scale != 4 or image.mode != 'RGBA':
         raise HdImageLocalizationError('RGBA and scale=4 required')
@@ -106,7 +167,7 @@ def compose_localized_surface(base_hd, guide_display, native_raw, rectangles, *,
     the recovered complete runtime palette. No old Latin detail is injected
     into the new text beds. The guide supplies all edited-region detail.
     """
-    import numpy as np
+    np = _require_numpy()
     from PIL import Image
     if (type(scale) is not int or scale != 4 or type(guide_alpha_peak) is not int
             or not 0 <= guide_alpha_peak <= 255 or type(detail_confidence) is not bool):
@@ -116,7 +177,7 @@ def compose_localized_surface(base_hd, guide_display, native_raw, rectangles, *,
     width, height = native_raw.size
     if base_hd.size != (width*scale, height*scale) or guide_display.size != base_hd.size:
         raise HdImageLocalizationError('HD/master/native geometry does not agree')
-    mask = region_mask(native_raw.size, rectangles).reshape(-1)
+    mask = np.asarray(region_mask(native_raw.size, rectangles), dtype=bool).reshape(-1)
     base = np.asarray(base_hd); native = np.asarray(native_raw).reshape(-1, 4)
     guide = np.asarray(guide_display).copy()
     guide[:, :, 3] = ((guide[:, :, 3].astype(np.uint16)*guide_alpha_peak+127)//255).astype('uint8')
@@ -156,11 +217,11 @@ def compose_localized_surface(base_hd, guide_display, native_raw, rectangles, *,
 
 
 def verify_surface(output, base_hd, native_raw, rectangles, *, scale=4):
-    import numpy as np
+    np = _require_numpy()
     if (output.mode != 'RGBA' or output.size != base_hd.size
             or output.size != (native_raw.width*scale, native_raw.height*scale)):
         raise HdImageLocalizationError('Published HD surface dimensions/mode changed')
-    mask = region_mask(native_raw.size, rectangles).reshape(-1)
+    mask = np.asarray(region_mask(native_raw.size, rectangles), dtype=bool).reshape(-1)
     blocks = _blocks(np.asarray(output), scale)
     reference = np.asarray(native_raw).reshape(-1, 4)[mask].astype(np.uint16)*scale*scale
     if np.any(blocks[mask].astype(np.uint16).sum(axis=2) != reference):
@@ -172,12 +233,18 @@ def verify_surface(output, base_hd, native_raw, rectangles, *, scale=4):
 
 def disjoint_rectangles(size, rectangles):
     """Canonical nonoverlapping native rectangles covering the exact union."""
-    import numpy as np
     mask = region_mask(size, rectangles); active = {}; finished = []
     for y, row in enumerate(mask):
-        padded = np.pad(row.astype(np.int8), (1, 1))
-        edges = np.diff(padded); starts = np.flatnonzero(edges == 1); ends = np.flatnonzero(edges == -1)
-        keys = {(int(x), int(end-x)) for x, end in zip(starts, ends)}
+        keys = set(); x = 0; width = len(row)
+        while x < width:
+            if row[x]:
+                end = x + 1
+                while end < width and row[end]:
+                    end += 1
+                keys.add((x, end - x))
+                x = end
+            else:
+                x += 1
         for key in list(active):
             if key not in keys:
                 finished.append(active.pop(key))

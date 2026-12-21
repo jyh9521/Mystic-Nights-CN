@@ -246,7 +246,8 @@
             "user_end_frame_approval_supplied": false,
             "basis": "Original NTSC SetGsCrt + one iFrame increment and VBLANK wait per loop; rational rate is nominal authored policy, not a found game constant or measured audio lock",
             "source_script_sha256": "61ae6e5ee14ce3cacf604f50d31f5701d0aca7d5fa9151522731a33b3477636c"
-          }
+          },
+          "text_role": "dialogue"
         },
         {
           "id": "C005-001_002",
@@ -412,7 +413,8 @@
             "user_end_frame_approval_supplied": false,
             "basis": "Original NTSC SetGsCrt + one iFrame increment and VBLANK wait per loop; rational rate is nominal authored policy, not a found game constant or measured audio lock",
             "source_script_sha256": "61ae6e5ee14ce3cacf604f50d31f5701d0aca7d5fa9151522731a33b3477636c"
-          }
+          },
+          "text_role": "dialogue"
         },
         {
           "id": "C005-001_003",
@@ -632,7 +634,8 @@
             "user_end_frame_approval_supplied": false,
             "basis": "Original NTSC SetGsCrt + one iFrame increment and VBLANK wait per loop; rational rate is nominal authored policy, not a found game constant or measured audio lock",
             "source_script_sha256": "61ae6e5ee14ce3cacf604f50d31f5701d0aca7d5fa9151522731a33b3477636c"
-          }
+          },
+          "text_role": "dialogue"
         }
       ],
       "review_state": "machine-drafts-pending-listening"
@@ -835,7 +838,8 @@
             "user_end_frame_approval_supplied": false,
             "basis": "Original NTSC SetGsCrt + one iFrame increment and VBLANK wait per loop; rational rate is nominal authored policy, not a found game constant or measured audio lock",
             "source_script_sha256": "a18d060b9d501d3149a74b3b75bdda7a5911e9457986293d6ca38dd0cca4428c"
-          }
+          },
+          "text_role": "dialogue"
         }
       ],
       "review_state": "machine-drafts-pending-listening"
@@ -1127,7 +1131,8 @@
             "user_end_frame_approval_supplied": false,
             "basis": "Original NTSC SetGsCrt + one iFrame increment and VBLANK wait per loop; rational rate is nominal authored policy, not a found game constant or measured audio lock",
             "source_script_sha256": "d2f37199d8987f345f7a24f6eae8346d6216a823d848259de1d554c2843ad127"
-          }
+          },
+          "text_role": "dialogue"
         }
       ],
       "review_state": "machine-drafts-pending-listening"
@@ -1518,7 +1523,8 @@
             "user_end_frame_approval_supplied": false,
             "basis": "Original NTSC SetGsCrt + one iFrame increment and VBLANK wait per loop; rational rate is nominal authored policy, not a found game constant or measured audio lock",
             "source_script_sha256": "ac63484c50fd9fbaf2b22c863f92eadc62b2c5ea446dfd7c110be23b9e089866"
-          }
+          },
+          "text_role": "dialogue"
         },
         {
           "id": "C021-016_002",
@@ -1774,7 +1780,8 @@
             "user_end_frame_approval_supplied": false,
             "basis": "Original NTSC SetGsCrt + one iFrame increment and VBLANK wait per loop; rational rate is nominal authored policy, not a found game constant or measured audio lock",
             "source_script_sha256": "ac63484c50fd9fbaf2b22c863f92eadc62b2c5ea446dfd7c110be23b9e089866"
-          }
+          },
+          "text_role": "dialogue"
         }
       ],
       "review_state": "machine-drafts-pending-listening"
@@ -2007,7 +2014,8 @@
             "user_end_frame_approval_supplied": false,
             "basis": "Original NTSC SetGsCrt + one iFrame increment and VBLANK wait per loop; rational rate is nominal authored policy, not a found game constant or measured audio lock",
             "source_script_sha256": "03470e91122e90b4a06797f2f6176241fa41e605e85057717404028b07e342a7"
-          }
+          },
+          "text_role": "dialogue"
         },
         {
           "id": "C027-021_002",
@@ -2143,7 +2151,8 @@
             "user_end_frame_approval_supplied": false,
             "basis": "Original NTSC SetGsCrt + one iFrame increment and VBLANK wait per loop; rational rate is nominal authored policy, not a found game constant or measured audio lock",
             "source_script_sha256": "03470e91122e90b4a06797f2f6176241fa41e605e85057717404028b07e342a7"
-          }
+          },
+          "text_role": "dialogue"
         },
         {
           "id": "C027-021_003",
@@ -2307,7 +2316,8 @@
             "user_end_frame_approval_supplied": false,
             "basis": "Original NTSC SetGsCrt + one iFrame increment and VBLANK wait per loop; rational rate is nominal authored policy, not a found game constant or measured audio lock",
             "source_script_sha256": "03470e91122e90b4a06797f2f6176241fa41e605e85057717404028b07e342a7"
-          }
+          },
+          "text_role": "dialogue"
         }
       ],
       "review_state": "machine-drafts-pending-listening"

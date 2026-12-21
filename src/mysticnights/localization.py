@@ -54,6 +54,15 @@ def load_catalogue(path: Path) -> dict:
             raise ValueError(f"Invalid translation status: {row['id']}")
         if row.get("text_type") not in {"ui_label", "system_message", "item_description", "dialogue", "cutscene", "document"}:
             raise ValueError(f"Missing or unknown text type: {row['id']}")
+        if "text_role" in row and row["text_role"] not in {"story", "dialogue", "other", "unknown"}:
+            raise ValueError(f"Invalid text_role: {row['id']}")
+        if "text_spans" in row:
+            spans = row["text_spans"]
+            if (not isinstance(spans, list) or not spans
+                    or any(not isinstance(s, dict) or not isinstance(s.get("text"), str) or not s["text"]
+                           or s.get("text_role") not in {"story", "dialogue", "other", "unknown"} for s in spans)
+                    or "".join(s["text"] for s in spans) != row.get("target")):
+                raise ValueError(f"Invalid text_spans: {row['id']}")
         if not isinstance(row.get("target"), str) or not row["target"].strip():
             raise ValueError(f"Missing translation: {row['id']}")
         if not isinstance(row.get("source"), str) or not row["source"]:
@@ -91,10 +100,16 @@ def localized_resources(image, catalogue: dict, config: dict, font_spec: dict,
         from .font import FontError
         raise FontError("Configured persistent font mapping was not supplied")
     entries = catalogue["entries"]
+    punctuation = config.get("punctuation", {})
+    no_line_start = config.get("text_layout", {}).get("no_line_start", "")
+    typography = {**punctuation, **({"no_line_start": no_line_start} if no_line_start else {})}
     for row in entries:
-        validate_text(row["target"], row.get("text_type", ""), config.get("punctuation", {}))
+        validate_text(row["target"], row.get("text_type", ""), typography,
+                      text_role=row.get("text_role"), spans=row.get("text_spans"),
+                      literal_tokens=row.get("literal_token_translations", ()), entry_id=row.get("id"))
+    line_only_policy = {"no_line_start": typography["no_line_start"]} if typography.get("no_line_start") else {}
     for text in additional_font_texts:
-        validate_text(text, "cutscene", config.get("punctuation", {}))
+        validate_text(text, "", line_only_policy)
     original_font = parse_res(image.read("RES/SYSTEM.RES"))
     fnt = original_font.read("FONT.FNT")
     textures = {f"FONT_{n}.TM2": original_font.read(f"FONT_{n}.TM2") for n in range(1, 9)}

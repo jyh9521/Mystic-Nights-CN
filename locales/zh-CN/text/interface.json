@@ -67,7 +67,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "1deb586c5692d973c832cf0562d03cd5274af3fbd43c6c928d22f181c223fd45",
       "text_type": "system_message",
-      "target": "插槽%d的记忆卡(PS2)尚未格式化。现在格式化吗？",
+      "target": "插槽%d的记忆卡(PS2)尚未格式化，现在格式化吗？",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -263,7 +263,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "7d76930fa041b91733fb3bb8fe8c33b5201b8d065bf17fdee1e1d972ee30ac8c",
       "text_type": "system_message",
-      "target": "正在读取插槽%d的记忆卡(PS2)数据。请勿拔出记忆卡(PS2)或关闭电源。",
+      "target": "正在读取插槽%d的记忆卡(PS2)数据，请勿拔出记忆卡(PS2)或关闭电源。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -277,7 +277,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "db6fd74cdd21add135c1a834a0dd82244f6313627cfe24e17a871f6f028d5259",
       "text_type": "system_message",
-      "target": "正在向插槽%d的记忆卡(PS2)保存数据。请勿拔出记忆卡(PS2)或关闭电源。",
+      "target": "正在向插槽%d的记忆卡(PS2)保存数据，请勿拔出记忆卡(PS2)或关闭电源。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -291,7 +291,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "9aeed13953547e15c75adb62229798aaec558271a14d5da32255826b621319d8",
       "text_type": "system_message",
-      "target": "正在格式化插槽%d的记忆卡(PS2)。请勿拔出记忆卡(PS2)或关闭电源。",
+      "target": "正在格式化插槽%d的记忆卡(PS2)，请勿拔出记忆卡(PS2)或关闭电源。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -417,7 +417,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "ed15001874f36c242bfe022ef2a639e615ffed36c8e92939c4956bd1f77c7b11",
       "text_type": "system_message",
-      "target": "数据已保存至插槽%d的记忆卡(PS2)。即将结束保存并开始游戏。",
+      "target": "数据已保存至插槽%d的记忆卡(PS2)，即将结束保存并开始游戏。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -459,7 +459,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "1deb586c5692d973c832cf0562d03cd5274af3fbd43c6c928d22f181c223fd45",
       "text_type": "system_message",
-      "target": "插槽%d的记忆卡(PS2)尚未格式化。现在格式化吗？",
+      "target": "插槽%d的记忆卡(PS2)尚未格式化，现在格式化吗？",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -697,7 +697,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "b9acd19e9531b85bfe5e74b38803712fb61c63496c91d67d4a932342705db934",
       "text_type": "system_message",
-      "target": "时间已到，叛徒获胜。当前游戏将在5秒后结束。",
+      "target": "时间已到，叛徒获胜。当前游戏将在5秒后结束",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -711,7 +711,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "dbcbcbec9bd74c379f979f6989efdc62574020054f81ac02131e4bdf1a275b8f",
       "text_type": "system_message",
-      "target": "任务完成，平民获胜。当前游戏将在5秒后结束。",
+      "target": "任务完成，平民获胜。当前游戏将在5秒后结束",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -725,7 +725,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "3025ad12d78699f185d6501bc61377935dbec893353d8300e7f804862689ddff",
       "text_type": "system_message",
-      "target": "所有平民均已死亡，叛徒获胜。当前游戏将在5秒后结束。",
+      "target": "所有平民均已死亡，叛徒获胜。当前游戏将在5秒后结束",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -739,7 +739,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "e5e843ec93365e802bacb532b850932e17882e705975ebb156f738f8a3ebc35c",
       "text_type": "system_message",
-      "target": "叛徒已死亡，平民获胜。当前游戏将在5秒后结束。",
+      "target": "叛徒已死亡，平民获胜。当前游戏将在5秒后结束",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -851,7 +851,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "7d76930fa041b91733fb3bb8fe8c33b5201b8d065bf17fdee1e1d972ee30ac8c",
       "text_type": "system_message",
-      "target": "正在读取插槽%d的记忆卡(PS2)数据。请勿拔出记忆卡(PS2)或关闭电源。",
+      "target": "正在读取插槽%d的记忆卡(PS2)数据，请勿拔出记忆卡(PS2)或关闭电源。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -865,7 +865,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "db6fd74cdd21add135c1a834a0dd82244f6313627cfe24e17a871f6f028d5259",
       "text_type": "system_message",
-      "target": "正在向插槽%d的记忆卡(PS2)保存数据。请勿拔出记忆卡(PS2)或关闭电源。",
+      "target": "正在向插槽%d的记忆卡(PS2)保存数据，请勿拔出记忆卡(PS2)或关闭电源。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -879,7 +879,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "9aeed13953547e15c75adb62229798aaec558271a14d5da32255826b621319d8",
       "text_type": "system_message",
-      "target": "正在格式化插槽%d的记忆卡(PS2)。请勿拔出记忆卡(PS2)或关闭电源。",
+      "target": "正在格式化插槽%d的记忆卡(PS2)，请勿拔出记忆卡(PS2)或关闭电源。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -935,7 +935,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "317dc4c9e12f728dc4031b48cc3739ca3f9c436a0a4bd020aa72d7c39ef7fc8e",
       "text_type": "system_message",
-      "target": "插槽%d的记忆卡(PS2)无法格式化。格式化失败。",
+      "target": "插槽%d的记忆卡(PS2)无法格式化，格式化失败。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -949,7 +949,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "7bdae47a6e55d4ac1e716e02ba7ba0d394d1d1560e8ca0c53758a7acbe293299",
       "text_type": "system_message",
-      "target": "插槽%d的记忆卡(PS2)已格式化。格式化操作失败。",
+      "target": "插槽%d的记忆卡(PS2)已格式化，格式化操作失败。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -1159,7 +1159,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "1deb586c5692d973c832cf0562d03cd5274af3fbd43c6c928d22f181c223fd45",
       "text_type": "system_message",
-      "target": "插槽%d的记忆卡(PS2)尚未格式化。现在格式化吗？",
+      "target": "插槽%d的记忆卡(PS2)尚未格式化，现在格式化吗？",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -1201,7 +1201,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "d917e68a34a4df2c3402f0083762485942bd522c91c832525680f930a9080d19",
       "text_type": "system_message",
-      "target": "插槽%d的记忆卡(PS2)空间不足。保存本游戏数据至少需要%dKB。仍要开始游戏吗？",
+      "target": "插槽%d的记忆卡(PS2)空间不足，保存本游戏数据至少需要%dKB。仍要开始游戏吗？",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -1215,7 +1215,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "6c502d3af68df1c152497c7c94fd1cece27dee12aa93d98a1dc687b3dd8fd221",
       "text_type": "system_message",
-      "target": "插槽1、2的记忆卡(PS2)空间不足。保存本游戏数据至少需要%dKB。仍要开始游戏吗？",
+      "target": "插槽1、2的记忆卡(PS2)空间不足，保存本游戏数据至少需要%dKB。仍要开始游戏吗？",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -1257,7 +1257,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "ed15001874f36c242bfe022ef2a639e615ffed36c8e92939c4956bd1f77c7b11",
       "text_type": "system_message",
-      "target": "数据已保存至插槽%d的记忆卡(PS2)。即将结束保存并开始游戏。",
+      "target": "数据已保存至插槽%d的记忆卡(PS2)，即将结束保存并开始游戏。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -1915,7 +1915,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "7d76930fa041b91733fb3bb8fe8c33b5201b8d065bf17fdee1e1d972ee30ac8c",
       "text_type": "system_message",
-      "target": "正在读取插槽%d的记忆卡(PS2)数据。请勿拔出记忆卡(PS2)或关闭电源。",
+      "target": "正在读取插槽%d的记忆卡(PS2)数据，请勿拔出记忆卡(PS2)或关闭电源。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -1929,7 +1929,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "db6fd74cdd21add135c1a834a0dd82244f6313627cfe24e17a871f6f028d5259",
       "text_type": "system_message",
-      "target": "正在向插槽%d的记忆卡(PS2)保存数据。请勿拔出记忆卡(PS2)或关闭电源。",
+      "target": "正在向插槽%d的记忆卡(PS2)保存数据，请勿拔出记忆卡(PS2)或关闭电源。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -1943,7 +1943,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "9aeed13953547e15c75adb62229798aaec558271a14d5da32255826b621319d8",
       "text_type": "system_message",
-      "target": "正在格式化插槽%d的记忆卡(PS2)。请勿拔出记忆卡(PS2)或关闭电源。",
+      "target": "正在格式化插槽%d的记忆卡(PS2)，请勿拔出记忆卡(PS2)或关闭电源。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -2125,7 +2125,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "ed15001874f36c242bfe022ef2a639e615ffed36c8e92939c4956bd1f77c7b11",
       "text_type": "system_message",
-      "target": "数据已保存至插槽%d的记忆卡(PS2)。即将结束保存并开始游戏。",
+      "target": "数据已保存至插槽%d的记忆卡(PS2)，即将结束保存并开始游戏。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -2139,7 +2139,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "1deb586c5692d973c832cf0562d03cd5274af3fbd43c6c928d22f181c223fd45",
       "text_type": "system_message",
-      "target": "插槽%d的记忆卡(PS2)尚未格式化。现在格式化吗？",
+      "target": "插槽%d的记忆卡(PS2)尚未格式化，现在格式化吗？",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -2461,7 +2461,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "bc945d9d03e92105d6400acfab7d957e0c51edc54a354cd19f1ef7bc4e8462a4",
       "text_type": "system_message",
-      "target": "未找到网络适配器。联机游戏需要网络适配器。",
+      "target": "未找到网络适配器，联机游戏需要网络适配器。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -2643,7 +2643,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "d87141645d821e247946257ec9b87a25554e80e414ceabd7141490eb43d1b91d",
       "text_type": "system_message",
-      "target": "本游戏早于DNAS认证服务开放期发行。<BR>请记下错误编号，联系SCEK信息中心02-6677-7771，<BR>或访问www.playstation.co.kr。",
+      "target": "本游戏早于DNAS认证服务开放期发行，<BR>请记下错误编号，联系SCEK信息中心02-6677-7771，<BR>或访问www.playstation.co.kr。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -2657,7 +2657,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "14067de950cb027ac2fce0beead6cd7cc43a695f85c5577e0d4c3a94cfc613bf",
       "text_type": "system_message",
-      "target": "本游戏的DNAS认证服务期限已到。<BR>请记下错误编号，联系SCEK信息中心02-6677-7771，<BR>或访问www.playstation.co.kr。",
+      "target": "本游戏的DNAS认证服务期限已到，<BR>请记下错误编号，联系SCEK信息中心02-6677-7771，<BR>或访问www.playstation.co.kr。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -2671,7 +2671,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "a2616dd53915ac697e585e04899560986d84ed4c85eb4e953dcd80b792126e20",
       "text_type": "system_message",
-      "target": "所有DNAS服务已结束。<BR>请记下错误编号，联系SCEK信息中心02-6677-7771，<BR>或访问www.playstation.co.kr。",
+      "target": "所有DNAS服务已结束，<BR>请记下错误编号，联系SCEK信息中心02-6677-7771，<BR>或访问www.playstation.co.kr。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -2699,7 +2699,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "e9459adba713146bc791fb1b8e3b974f90502e59562993625bbaf04d115306fa",
       "text_type": "system_message",
-      "target": "发生DNAS错误。<BR>请记下错误编号，联系SCEK信息中心02-6677-7771，<BR>或访问www.playstation.co.kr。",
+      "target": "发生DNAS错误，<BR>请记下错误编号，联系SCEK信息中心02-6677-7771，<BR>或访问www.playstation.co.kr。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -2713,7 +2713,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "586e9682e17e798e7c7f737f76e343df2f8ef5e9125eb53d66568d4c4bd88dfc",
       "text_type": "system_message",
-      "target": "发生PlayStation®2主机信息错误。<BR>请记下错误编号，联系SCEK信息中心02-6677-7771，<BR>或访问www.playstation.co.kr。",
+      "target": "发生PlayStation®2主机信息错误，<BR>请记下错误编号，联系SCEK信息中心02-6677-7771，<BR>或访问www.playstation.co.kr。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -2727,7 +2727,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "3194fa1e42b90784d9ed6409d9462fbb834c2d9cda0ff0f8d71957163548ed99",
       "text_type": "system_message",
-      "target": "发生PlayStation®2光盘信息错误。<BR>请记下错误编号，联系SCEK信息中心02-6677-7771，<BR>或访问www.playstation.co.kr。",
+      "target": "发生PlayStation®2光盘信息错误，<BR>请记下错误编号，联系SCEK信息中心02-6677-7771，<BR>或访问www.playstation.co.kr。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -2993,7 +2993,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "b9acd19e9531b85bfe5e74b38803712fb61c63496c91d67d4a932342705db934",
       "text_type": "system_message",
-      "target": "时间已到，叛徒获胜。当前游戏将在5秒后结束。",
+      "target": "时间已到，叛徒获胜。当前游戏将在5秒后结束",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -3007,7 +3007,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "dbcbcbec9bd74c379f979f6989efdc62574020054f81ac02131e4bdf1a275b8f",
       "text_type": "system_message",
-      "target": "任务完成，平民获胜。当前游戏将在5秒后结束。",
+      "target": "任务完成，平民获胜。当前游戏将在5秒后结束",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -3021,7 +3021,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "e5e843ec93365e802bacb532b850932e17882e705975ebb156f738f8a3ebc35c",
       "text_type": "system_message",
-      "target": "叛徒已死亡，平民获胜。当前游戏将在5秒后结束。",
+      "target": "叛徒已死亡，平民获胜。当前游戏将在5秒后结束",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -3035,7 +3035,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "3025ad12d78699f185d6501bc61377935dbec893353d8300e7f804862689ddff",
       "text_type": "system_message",
-      "target": "所有平民均已死亡，叛徒获胜。当前游戏将在5秒后结束。",
+      "target": "所有平民均已死亡，叛徒获胜。当前游戏将在5秒后结束",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -3119,7 +3119,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "52b422cb22c4c42deba7491ddeab2e59757d97df8abf67e402dcbb725c2457ff",
       "text_type": "system_message",
-      "target": "发生命案！我方疑有叛徒。",
+      "target": "发生命案！我方疑有叛徒",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -4337,7 +4337,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "7d76930fa041b91733fb3bb8fe8c33b5201b8d065bf17fdee1e1d972ee30ac8c",
       "text_type": "system_message",
-      "target": "正在读取插槽%d的记忆卡(PS2)数据。请勿拔出记忆卡(PS2)或关闭电源。",
+      "target": "正在读取插槽%d的记忆卡(PS2)数据，请勿拔出记忆卡(PS2)或关闭电源。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -4351,7 +4351,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "db6fd74cdd21add135c1a834a0dd82244f6313627cfe24e17a871f6f028d5259",
       "text_type": "system_message",
-      "target": "正在向插槽%d的记忆卡(PS2)保存数据。请勿拔出记忆卡(PS2)或关闭电源。",
+      "target": "正在向插槽%d的记忆卡(PS2)保存数据，请勿拔出记忆卡(PS2)或关闭电源。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -4365,7 +4365,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "9aeed13953547e15c75adb62229798aaec558271a14d5da32255826b621319d8",
       "text_type": "system_message",
-      "target": "正在格式化插槽%d的记忆卡(PS2)。请勿拔出记忆卡(PS2)或关闭电源。",
+      "target": "正在格式化插槽%d的记忆卡(PS2)，请勿拔出记忆卡(PS2)或关闭电源。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -4463,7 +4463,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "ed15001874f36c242bfe022ef2a639e615ffed36c8e92939c4956bd1f77c7b11",
       "text_type": "system_message",
-      "target": "数据已保存至插槽%d的记忆卡(PS2)。即将结束保存并开始游戏。",
+      "target": "数据已保存至插槽%d的记忆卡(PS2)，即将结束保存并开始游戏。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -4519,7 +4519,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "1deb586c5692d973c832cf0562d03cd5274af3fbd43c6c928d22f181c223fd45",
       "text_type": "system_message",
-      "target": "插槽%d的记忆卡(PS2)尚未格式化。现在格式化吗？",
+      "target": "插槽%d的记忆卡(PS2)尚未格式化，现在格式化吗？",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -4757,7 +4757,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "7d76930fa041b91733fb3bb8fe8c33b5201b8d065bf17fdee1e1d972ee30ac8c",
       "text_type": "system_message",
-      "target": "正在读取插槽%d的记忆卡(PS2)数据。请勿拔出记忆卡(PS2)或关闭电源。",
+      "target": "正在读取插槽%d的记忆卡(PS2)数据，请勿拔出记忆卡(PS2)或关闭电源。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -4771,7 +4771,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "db6fd74cdd21add135c1a834a0dd82244f6313627cfe24e17a871f6f028d5259",
       "text_type": "system_message",
-      "target": "正在向插槽%d的记忆卡(PS2)保存数据。请勿拔出记忆卡(PS2)或关闭电源。",
+      "target": "正在向插槽%d的记忆卡(PS2)保存数据，请勿拔出记忆卡(PS2)或关闭电源。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -4785,7 +4785,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "9aeed13953547e15c75adb62229798aaec558271a14d5da32255826b621319d8",
       "text_type": "system_message",
-      "target": "正在格式化插槽%d的记忆卡(PS2)。请勿拔出记忆卡(PS2)或关闭电源。",
+      "target": "正在格式化插槽%d的记忆卡(PS2)，请勿拔出记忆卡(PS2)或关闭电源。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -5121,7 +5121,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "ed15001874f36c242bfe022ef2a639e615ffed36c8e92939c4956bd1f77c7b11",
       "text_type": "system_message",
-      "target": "数据已保存至插槽%d的记忆卡(PS2)。即将结束保存并开始游戏。",
+      "target": "数据已保存至插槽%d的记忆卡(PS2)，即将结束保存并开始游戏。",
       "status": "draft",
       "batch": "full-interface"
     },
@@ -5135,7 +5135,7 @@
       "resource": "SCKA_200.55",
       "source_sha256": "1deb586c5692d973c832cf0562d03cd5274af3fbd43c6c928d22f181c223fd45",
       "text_type": "system_message",
-      "target": "插槽%d的记忆卡(PS2)尚未格式化。现在格式化吗？",
+      "target": "插槽%d的记忆卡(PS2)尚未格式化，现在格式化吗？",
       "status": "draft",
       "batch": "full-interface"
     },

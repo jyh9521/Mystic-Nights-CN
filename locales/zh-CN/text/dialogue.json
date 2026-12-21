@@ -9358,7 +9358,8 @@
       "text_type": "cutscene",
       "target": "“我想你，布鲁斯……”<BR>她呼唤我的声音，仿佛在耳边回响。",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@00015894",
@@ -9377,7 +9378,8 @@
       "text_type": "cutscene",
       "target": "“太棒了！布鲁斯，你怎么做到的？”<BR>“哈哈，等着瞧吧，莫妮卡。还有更精彩的呢。”",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "dialogue"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@00015902",
@@ -9396,7 +9398,8 @@
       "text_type": "cutscene",
       "target": "我和莫妮卡曾经很幸福。<BR>我和艾伦常常嬉闹着逗她发笑，而听见她的笑声，总是让我满心欢喜。",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@00015994",
@@ -9415,7 +9418,8 @@
       "text_type": "cutscene",
       "target": "“嘿，布鲁斯，你真是天才！运用这个公式的话……”<BR>“布鲁斯，教教我吧。”",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "dialogue"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@000159f8",
@@ -9434,7 +9438,8 @@
       "text_type": "cutscene",
       "target": "至少那时，我认识的艾伦满脑子都是研究。",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@00015a95",
@@ -9453,7 +9458,8 @@
       "text_type": "cutscene",
       "target": "“今天真开心，布鲁斯。”<BR>“哈哈，敬请期待吧，下次才是真正的好戏。”",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "dialogue"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@00015aee",
@@ -9472,7 +9478,8 @@
       "text_type": "cutscene",
       "target": "她的笑容，对我意义非凡。",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@00015b20",
@@ -9491,7 +9498,8 @@
       "text_type": "cutscene",
       "target": "为了她，我愿意付出一切，仿佛我生来就是为了她……",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@00015b82",
@@ -9510,7 +9518,8 @@
       "text_type": "cutscene",
       "target": "“我好想你，布鲁斯。”<BR>她的声音，至今仍在耳边回响。",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@00015bd9",
@@ -9529,7 +9538,8 @@
       "text_type": "cutscene",
       "target": "在那件事发生之前，我总能看见莫妮卡的笑容。",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@00015ddd",
@@ -10510,7 +10520,8 @@
       "text_type": "cutscene",
       "target": "“哈哈，谢谢。这次的研究成果全都……”<BR>“艾伦，恭喜你！”",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "dialogue"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@00018337",
@@ -10529,7 +10540,8 @@
       "text_type": "cutscene",
       "target": "莫妮卡开始渐渐远离我。",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@0001836c",
@@ -10548,7 +10560,8 @@
       "text_type": "cutscene",
       "target": "艾伦，你夺走我的研究，我还可以理解。<BR>可是……莫妮卡，为什么连你也要疏远我？",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@000183d9",
@@ -10567,7 +10580,8 @@
       "text_type": "cutscene",
       "target": "莫妮卡在笑。<BR>她向艾伦露出的笑容，比曾经给过我的还要美丽。",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@0001844a",
@@ -10586,7 +10600,8 @@
       "text_type": "cutscene",
       "target": "我恨不得立刻毁掉艾伦的一切，可莫妮卡的笑容却比任何时候都幸福。",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@000184bd",
@@ -10605,7 +10620,8 @@
       "text_type": "cutscene",
       "target": "我不会让你伤心。只要你现在幸福……",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@0001854b",
@@ -10624,7 +10640,8 @@
       "text_type": "cutscene",
       "target": "艾伦从我身边夺走了太多。<BR>留给我的，只有背叛……背叛……<BR>这就是我付出纯粹信任所换来的代价。",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@000185d3",
@@ -10643,7 +10660,8 @@
       "text_type": "cutscene",
       "target": "好吧，幸福地活下去吧，艾伦。照顾好莫妮卡。<BR>艾伦和莫妮卡，他们的世界里，早已没有我的位置。",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@00018643",
@@ -10662,7 +10680,8 @@
       "text_type": "cutscene",
       "target": "整个世界都已站在艾伦那一边。<BR>我不知道一切从何处开始扭曲，又究竟是哪里出了错。",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@000186b2",
@@ -10681,7 +10700,8 @@
       "text_type": "cutscene",
       "target": "让莫妮卡一直笑下去吧，艾伦。<BR>可是，我真的能这么轻易放弃吗？",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@0001870a",
@@ -10700,7 +10720,8 @@
       "text_type": "cutscene",
       "target": "我能忘记她吗……",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@00018735",
@@ -10719,7 +10740,8 @@
       "text_type": "cutscene",
       "target": "她的面容，明明还如此清晰……",
       "status": "draft",
-      "batch": "full-text"
+      "batch": "full-text",
+      "text_role": "story"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@00018955",
@@ -17014,7 +17036,8 @@
           "source": "<GATE OPEN>",
           "target": "<门已开启>"
         }
-      ]
+      ],
+      "text_role": "other"
     },
     {
       "id": "RES/SUBSYS.RES:EVENT.SCR@00026c30",
