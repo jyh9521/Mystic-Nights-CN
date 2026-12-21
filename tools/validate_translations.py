@@ -20,13 +20,15 @@ def validate_project(locale_dir: Path, image=None) -> dict:
     validate_literal_fields(catalogue["entries"], json.loads((ROOT / "assets/literal-text-fields.json").read_text(encoding="utf8")),
                             load_version(ROOT / "assets/game-version.json")["iso"]["sha256"])
     terms = json.loads((locale_dir / "terminology-checks.json").read_text(encoding="utf-8"))
+    typography = {**config["punctuation"],
+                  "no_line_start": config.get("text_layout", {}).get("no_line_start", "")}
     for row in catalogue["entries"]:
         target = row["target"]
         if any(c in target for c in ('\0', '\r', '\n', '"')):
             raise ValueError(f"Forbidden literal character: {row['id']}")
-        typography = {**config["punctuation"],
-                      "no_line_start": config.get("text_layout", {}).get("no_line_start", "")}
-        validate_text(target, row["text_type"], typography)
+        validate_text(target, row["text_type"], typography, text_role=row.get("text_role"),
+                      spans=row.get("text_spans"), literal_tokens=row.get("literal_token_translations", ()),
+                      entry_id=row["id"])
         validate_tokens(row["source"], target)
         if row["kind"] == "script":
             validate_script_tokens(row["source"], target, row.get("literal_token_translations", []))
@@ -110,6 +112,14 @@ def validate_project(locale_dir: Path, image=None) -> dict:
             raw_coverage = validate_raw_images(raw_recipe, raw_catalogue)
             if image is not None:
                 build_raw_images(image, raw_recipe, raw_catalogue)
+        subtitles_path = locale_dir / "subtitles.json"
+        if subtitles_path.exists():
+            subtitles_data = json.loads(subtitles_path.read_text(encoding="utf-8"))
+            for resource in subtitles_data.get("resources", []):
+                for cue in resource.get("cues", []):
+                    if cue.get("status") == "reviewed":
+                        validate_text(cue["text"], "cutscene", typography, text_role=cue.get("text_role"),
+                                      spans=cue.get("text_spans"), entry_id=cue.get("id"))
     if image is not None:
         recipe = json.loads((ROOT / "assets/elf-text-slots.json").read_text(encoding="utf-8"))
         expected = prepare_catalogues(image, recipe, config["locale"])

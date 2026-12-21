@@ -33,8 +33,7 @@
 ## 中文句号规则与旧检查器差异
 
 - **现行规则**：后续文本编辑按 [locales/zh-CN/STYLE.md](../locales/zh-CN/STYLE.md) 的逻辑句与内容角色判断；旧文档中“无其他标点”“多句整段豁免”“按排版行切句”等表述不再作为现行规范。
-- **旧实现与适配状态**：`src/mysticnights/typography.py` 与 `tests/test_typography.py` 仍执行旧规则（自动化适配状态：`not_run`），旧测试通过仅代表满足旧规则，不自动升级为 2.1 合规。
-- **过渡处理**：在检查器完成新版适配前，涉及文本的改动由人工按内容角色与逻辑句复核，不使用旧自动修复批量回写。适配时需补充控制码、混合角色、嵌套引号、小数、换行与多句正反例。
+- **旧实现与适配状态**：2026-11-17 迁移时 `src/mysticnights/typography.py` 与 `tests/test_typography.py` 仍执行旧规则。**2026-12-04 后续已完成 2.1 适配**：`typography.py`、`tests/test_typography.py`、`locales/zh-CN/config.json` 与 `locales/zh-CN/` 角色标注及非叙事句号修订均已落地并通过离线验证与可逆构建回滚校验（未执行游戏内实机验收）。
 - **文档与译文分离**：`README.md` 及项目说明的解释性正文不受游戏文本句号规则约束，但引用的游戏译文示例仍须遵守（错误/修改前示例应明确标明）。
 
 ## 本轮验证边界

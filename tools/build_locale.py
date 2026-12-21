@@ -13,6 +13,7 @@ from mysticnights.localization import load_catalogue, localized_resources
 from mysticnights.patch import build_patch
 from mysticnights.versions import load_version, verify_original
 from mysticnights.auxiliary import read_auxiliary, extra_elf_entries, patch_auxiliary_slots, merge_resource_edits
+from mysticnights.typography import validate_text
 
 
 def write_json(path: Path, value) -> None:
@@ -57,6 +58,12 @@ def main() -> None:
         subtitle_catalogue = json.loads(subtitle_data)
         subtitle_sha256 = hashlib.sha256(subtitle_data).hexdigest()
         checked_scenes = validate_catalogue(image, subtitle_catalogue, locale=args.locale)
+        subtitle_typography = {**config.get("punctuation", {}),
+                               "no_line_start": config.get("text_layout", {}).get("no_line_start", "")}
+        for scene in checked_scenes:
+            for cue in scene["cues"]:
+                validate_text(cue["text"], "cutscene", subtitle_typography, text_role=cue.get("text_role"),
+                              spans=cue.get("text_spans"), entry_id=cue.get("id"))
         subtitle_texts = [cue["text"] for scene in checked_scenes for cue in scene["cues"]]
     if catalogue["profile"] in {"partial", "full-text"}:
         from validate_translations import validate_project

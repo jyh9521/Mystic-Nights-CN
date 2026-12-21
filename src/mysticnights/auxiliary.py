@@ -107,8 +107,10 @@ def read_auxiliary(locale_dir: Path, config, recipe, image=None):
             validate_tokens(row["source"], target)
             typography = {**config["punctuation"],
                           "no_line_start": config.get("text_layout", {}).get("no_line_start", "")}
-            text_type = "system_message" if row.get("text_type") == "network_dialog" else row.get("text_type", "ui_label")
-            validate_text(target, text_type, typography)
+            raw_type = row.get("text_type", "ui_label")
+            text_type = raw_type if typography.get("sentence_mode") == "logical" else ("system_message" if raw_type == "network_dialog" else raw_type)
+            validate_text(target, text_type, typography, text_role=row.get("text_role"),
+                          spans=row.get("text_spans"), entry_id=identifier)
             if key == "network":
                 if target.count("\n") != row["source"].count("\n") or "\r" in target:
                     raise ValueError(f"Network dialog line structure changed: {identifier}")

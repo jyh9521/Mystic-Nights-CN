@@ -45,10 +45,9 @@ System, tutorial, and item-description strings normally use `other`; a lore pass
 
 ## 本项目适配与验证
 
-> [!NOTE]
-> 2.1 规范迁移尚未修改现有译文、locale JSON、旧版检查器或构建结果，旧检查器的通过状态不代表已满足新版逐逻辑句规则（差异见 [迁移记录](../../docs/MIGRATION.md)）。后续编辑相关文本时，应先按内容分类并补齐控制码与可见文本 span 适配，适配完成前逐条人工复核，不使用旧自动修复批量回写。
-
-新增检查或人工复核至少覆盖：中/半角逗号、顿号、冒号/分号不豁免、同记录多句、换行/省略号不自动断句、嵌套引号、混合故事/系统片段、受保护 token、小数/版本/文件名及歧义 ASCII 末尾点。歧义项标记为待复核，问号、感叹号、省略号与机器语法原样保留；有意例外须记录字符串 ID、理由与维护者批准。
+- **检查器与配置**：`src/mysticnights/typography.py` 与 `locales/zh-CN/config.json` 已切换至 2.1 逻辑句模式（`"sentence_mode": "logical"`），按内容角色（`story` / `dialogue` / `other`）与混合片段（`text_spans`）逐逻辑句校验；`document` 与 `cutscene` 强制显式标注 `text_role` 或 `text_spans`，`unknown` 会直接报错。
+- **单测与复核覆盖**：`tests/test_typography.py` 已覆盖中/半角逗号、顿号、有逗号允许省略句号、冒号/分号不豁免、同记录多句、单换行与省略号不断句、空行与编号列表分项、嵌套引号/括号、混合故事/系统片段、受保护控制码与声明字面标签、小数/版本/IP/域名/文件名、歧义 ASCII 末尾点与未平衡引号/未验证标签（`TypographyReviewError`）及显式批准例外。
+- **现有目录状态**：`locales/zh-CN/` 下的 `dialogue.json`（含过场）、`documents.json`、`interface.json`、`network.json`、`agreement.json` 与 `subtitles.json` 已完成 2.1 角色分类与句号修订并通过离线验证；有意例外须记录字符串 ID、理由与维护者批准，问号、感叹号、省略号与机器语法原样保留。
 
 `README.md` 及其他项目说明的解释性正文不受本规则约束；但引述的游戏译文与翻译示例仍须遵守（错误或修改前示例应明确标注）。
 
