@@ -61,8 +61,8 @@
 
 ## 存档字码兼容与持久文本（Verified offline）
 
-- **存档地名串字根因与修复（2026-11-08）**：玩家截图中的“敬换保算客”与只读记忆卡样本 `b7dab7a7b0e6bbcbb4cf` 完全对应——该字节在前版 1,433 字码表中解码为“数据保管室”，但在后续新增“喂”字时按 Unicode 重排导致 1,108 个既有字符换码。修复方案复用 `allocate_codes(existing_mapping=...)`，将旧 1,433 个分配固定为 `locales/<locale>/font-mapping.json` 存档 ABI，新字显式追加，普通构建拒绝未入码本的新字，不修改保存/读取代码或记忆卡（原生与 HD 字库须同步重建）。详见 [SAVE_LABEL_COMPATIBILITY.md](docs/SAVE_LABEL_COMPATIBILITY.md)。
-- **全量存档结构审计（2026-11-08）**：从在用目录与 FAT 确认本作 `SAVEHEADER` 为 400 字节、10 槽（同地名另一字节命中位于保留备份块）。142 个实装 ALIAS 与固定旧字节回放、原位图/CLUT/FNT 及高清页回读均通过；`MACRO` 文件中 20 条原 CP949 默认快捷语仍有显示风险。`400 / 8064 / 4800` 三种结构/返回大小与 9 个原 ELF 锚点已记录于 `assets/save-data-layout.json`，详见 [SAVE_TEXT_AUDIT.md](docs/SAVE_TEXT_AUDIT.md)。
+- **存档地名串字根因与修复（2026-11-08）**：玩家截图中的“敬换保算客”与只读记忆卡样本 `b7dab7a7b0e6bbcbb4cf` 完全对应——该字节在前版 1,433 字码表中解码为“数据保管室”，但在后续新增“喂”字时按 Unicode 重排导致 1,108 个既有字符换码。修复方案复用 `allocate_codes(existing_mapping=...)`，将旧 1,433 个分配固定为 `locales/<locale>/font-mapping.json` 存档 ABI，新字显式追加，普通构建拒绝未入码本的新字，不修改保存/读取代码或记忆卡。详见 [SAVE_LABEL_COMPATIBILITY.md](docs/SAVE_LABEL_COMPATIBILITY.md)。
+- **全量存档结构审计（2026-11-08）**：从在用目录与 FAT 确认本作 `SAVEHEADER` 为 400 字节、10 槽（同地名另一字节命中位于保留备份块）。142 个实装 ALIAS 与固定旧字节回放、原位图/CLUT/FNT 回读均通过；`MACRO` 文件中 20 条原 CP949 默认快捷语仍有显示风险。`400 / 8064 / 4800` 三种结构/返回大小与 9 个原 ELF 锚点已记录于 `assets/save-data-layout.json`，详见 [SAVE_TEXT_AUDIT.md](docs/SAVE_TEXT_AUDIT.md)。
 
 ## 定长回填与关联约束（Verified）
 
@@ -83,7 +83,7 @@ SCN 已识别的局部模式为 `68 00 + name[32] + GEO文件名[32]`（部分 N
 
 原版文档有 92 个 `TEXT`，上游英文版扩充为 107 个，因此文档须按 ITEM 块配对，不可按字节偏移混配。
 
-## 场景 ALIAS、图片与高清体系
+## 场景 ALIAS 与图片体系
 
 ### 场景 ALIAS（Verified / High-confidence deduction）
 
@@ -105,14 +105,9 @@ python -X utf8 tools/inspect_menu_layout.py --iso "[full2]미스틱 나이츠(K)
 
 ### 历次图片修订与运行画面反馈
 
-- **运行画面反馈（2026-11-06）**：核实 `RenderLogo` 与 `RenderTexture` 实际 UV——START `[2, 226, 194, 30]`、胶囊蓝/橙中心 X 为 `57` / `166`、人物中心 Y 为 `110.5 + 30i`。完整根因、异名漏译补全、HD 字库取样框与 CLUT16 显式 TEXA 分别见 [RUNTIME_IMAGE_FEEDBACK.md](docs/RUNTIME_IMAGE_FEEDBACK.md)、[HD_FONT_SAMPLING.md](docs/HD_FONT_SAMPLING.md) 与 [HD_PALETTE_PROFILES.md](docs/HD_PALETTE_PROFILES.md)。
+- **运行画面反馈（2026-11-06）**：核实 `RenderLogo` 与 `RenderTexture` 实际 UV——START `[2, 226, 194, 30]`、胶囊蓝/橙中心 X 为 `57` / `166`、人物中心 Y 为 `110.5 + 30i`。完整根因与异名漏译补全见 [RUNTIME_IMAGE_FEEDBACK.md](docs/RUNTIME_IMAGE_FEEDBACK.md)。
 - **e97f 完整构图重绘**：8 张菜单/门板采用新字稿、完整物理印字面与原 CLUT 候选 alpha 约束（含 3 个淡色实验室重复铭文字段），详见 [IMAGE_FEEDBACK_E97F.md](docs/IMAGE_FEEDBACK_E97F.md)。
-- **历史图片修复记录（2026-11-05）**：MEMCARD U204/U208 同 UV 比例（原核心 13/13 vs 旧中文字图 9/14）修正、主菜单字稿恢复（SHA `5722e3435eb105fcf4b05b69a0b15b1d48b39b4ac8dcaeee684503f72aadf826`）及后续四块 119×16 无字内床重建、NoSignal 与 G329 连续照明恢复、6 张 EXIT 变体（18 引用）补入等历史演进，分别记录在 [ARTWORK_REVIEW.md](docs/ARTWORK_REVIEW.md) 与 [HD_TEXTURES.md](docs/HD_TEXTURES.md)。
-
-### 同稿高清图字与外部高清包（2026-11-07）
-
-- **整组分类与同稿重绘**：核对全盘 1,140 TIM2 / 2,634 引用，7,754 个未改材质保留外部原 DDS；外部包中的原图字/字体捕获组先整体退役，再由当前高清字库与 195 源同稿高清图字接管，不再保留早期的 180 张原生文字回退。
-- **完整调色板与精确采样**：`hd_palette_variants.py` 独立恢复捕获文件名中的完整 CLUT（CLUT16 按真实 1024B 哈希校验搜索到的 TEXA 候选），并将 4 组共享旧索引在汉化后正确分裂为新键。`hd_image_localization.py` 将高分字稿投影到 4×4 RGBA 单元，使 16 样本之和严格等于当前原生汉化值 × 16，编辑区外高清像素保持原字节。异版英文 UI 需提供显式来源映射而非仅按 palette 配对。详见 [HD_LOCALIZATION.md](docs/HD_LOCALIZATION.md) 与 [EXTERNAL_HD_PORT.md](docs/EXTERNAL_HD_PORT.md)（含 PSMCT32 的 8 个匹配键）。
+- **历史图片修复记录（2026-11-05）**：MEMCARD U204/U208 同 UV 比例（原核心 13/13 vs 旧中文字图 9/14）修正、主菜单字稿恢复（SHA `5722e3435eb105fcf4b05b69a0b15b1d48b39b4ac8dcaeee684503f72aadf826`）及后续四块 119×16 无字内床重建、NoSignal 与 G329 连续照明恢复、6 张 EXIT 变体（18 引用）补入等历史演进，记录在 [ARTWORK_REVIEW.md](docs/ARTWORK_REVIEW.md)。
 
 ## 即时演算过场字幕与可选运行补丁
 

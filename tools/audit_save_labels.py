@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit real card slots, historical byte profiles and every installed room name.
 
-This is read-only for ISOs, cards, profiles and installed textures. It emits a
+This is read-only for ISOs and memory cards. It emits a
 new self-contained report directory and never launches the game/emulator.
 """
 import argparse
@@ -21,36 +21,6 @@ from mysticnights.ps2_memory_card import MemoryCard, MemoryCardError
 from mysticnights.resources import parse_res
 from mysticnights.save_audit import (audit_card, audit_room_fields, digest, runtime_display,
                                     validate_history)
-
-
-def check_hd(package, profile, iso_identity, textures):
-    from PIL import Image
-    from mysticnights.hd_font import tim2_replacement_identity
-    from mysticnights.texture_install import profile_textures
-    metadata = json.loads((package / "hd-font-manifest.json").read_text(encoding="utf-8"))
-    if metadata["source_iso"] != iso_identity:
-        raise ValueError("HD font and audited ISO belong to different builds")
-    _root, folder = profile_textures(profile)
-    if len(metadata["textures"]) != len(textures):
-        raise ValueError("Incomplete HD font page closure")
-    seen = set()
-    for row in metadata["textures"]:
-        member = row["source_member"]
-        if member in seen or member not in textures:
-            raise ValueError("Duplicate/unknown HD font member")
-        seen.add(member)
-        key = tim2_replacement_identity(textures[member])
-        if key["filename"] != row["filename"]:
-            raise ValueError("HD font key does not match the actual native page")
-        path = (folder / row["path"]).resolve()
-        if not path.is_relative_to(folder.resolve()) or sha256_file(path) != row["png"]["sha256"]:
-            raise ValueError("Installed HD font page differs from its exact-key package")
-        with Image.open(path) as image:
-            image.load()
-            if image.mode != "RGBA" or image.size != (row["png"]["width"], row["png"]["height"]):
-                raise ValueError("Installed HD font PNG profile differs")
-    return {"pages": len(seen), "native_keys": "exact", "installed_files": "exact",
-            "textures_directory": str(folder), "game_executed": False}
 
 
 def render_html(report, output, fnt, textures, mapping, previews):
@@ -114,15 +84,11 @@ def main():
     parser.add_argument("--history", type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--previews", action="store_true")
-    parser.add_argument("--hd-package", type=Path)
-    parser.add_argument("--profile", type=Path)
     parser.add_argument("--fail-on-room-issues", action="store_true")
     parser.add_argument("--fail-on-any-issues", action="store_true")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9-]+", args.locale) or args.output.exists():
         raise ValueError("Invalid locale or existing report output")
-    if bool(args.hd_package) != bool(args.profile):
-        parser.error("HD package and profile must be supplied together")
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     version = json.loads((ROOT / "assets/game-version.json").read_text(encoding="utf-8"))
     if manifest["locale"] != args.locale or manifest["original"] != version["iso"]:
@@ -205,8 +171,6 @@ def main():
               "summary": summary, "cards": cards, "rooms": room_results, "historical_matrix": matrix,
               "game_executed": False, "card_ecc": "spare data preserved; no correction or ECC-health assertion",
               "command": [sys.executable, "-X", "utf8", str(Path(__file__).resolve()), *sys.argv[1:]]}
-    if args.hd_package:
-        report["installed_hd_font"] = check_hd(args.hd_package, args.profile, manifest["modified"], textures)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".save-audit-", dir=args.output.parent) as name:
         stage = Path(name) / "report"

@@ -5,8 +5,9 @@
 
 ## 近期关键变更与专题入口
 
-- **存档字码兼容与全量审计（2026-11-08）**：主字码由 `locales/<locale>/font-mapping.json` 固定，普通构建不再按字符集重新排序，新字须显式追加。当前码本保留旧版 1,433 个分配并追加“喂”，共 1,434 字；镜像与可选 HD 字库须配套重建，记忆卡不自动修改。全量审计工具 `tools/audit_save_labels.py` 覆盖 142 个房间字段、固定基线旧字节、32 字节房名容量及卡槽/备份块；`save_text_history` 门禁独立校验 162 个旧文本/字节对。卡内另发现 20 条原文快捷语显示问题，仍在开放清单中。详见 [SAVE_LABEL_COMPATIBILITY.md](docs/SAVE_LABEL_COMPATIBILITY.md) 和 [SAVE_TEXT_AUDIT.md](docs/SAVE_TEXT_AUDIT.md)。
-- **运行画面反馈与 HD 字库修正**：九张玩家截图涉及的取样边界、按钮 UV、同图异名漏译及待查 GS 接缝见 [RUNTIME_IMAGE_FEEDBACK.md](docs/RUNTIME_IMAGE_FEEDBACK.md)。当前已实装 **195 张 TIM2 / 365 个物理成员 / 512 个图字字段**、15 张既有高清图字及 8 页高清主字库（下文 `e97f` 的 191 / 359 / 505 / 11 为历史记录）。高清 ASCII 与字形留白取样修正见 [HD_FONT_SAMPLING.md](docs/HD_FONT_SAMPLING.md)。
+- **移除高清贴图（2026-12-21）**：删除全部 PCSX2 高清字库、高清图字与外部高清包适配工具及数据，构建唯一输入为韩文原盘与按哈希锁定的开源字体。原生 ISO 字节不受影响，详见 [DROP_HD_TEXTURES.md](docs/DROP_HD_TEXTURES.md)。
+- **存档字码兼容与全量审计（2026-11-08）**：主字码由 `locales/<locale>/font-mapping.json` 固定，普通构建不再按字符集重新排序，新字须显式追加。当前码本保留旧版 1,433 个分配并追加“喂”，共 1,434 字；镜像须配套重建，记忆卡不自动修改。全量审计工具 `tools/audit_save_labels.py` 覆盖 142 个房间字段、固定基线旧字节、32 字节房名容量及卡槽/备份块；`save_text_history` 门禁独立校验 162 个旧文本/字节对。卡内另发现 20 条原文快捷语显示问题，仍在开放清单中。详见 [SAVE_LABEL_COMPATIBILITY.md](docs/SAVE_LABEL_COMPATIBILITY.md) 和 [SAVE_TEXT_AUDIT.md](docs/SAVE_TEXT_AUDIT.md)。
+- **运行画面反馈**：九张玩家截图涉及的取样边界、按钮 UV、同图异名漏译及待查 GS 接缝见 [RUNTIME_IMAGE_FEEDBACK.md](docs/RUNTIME_IMAGE_FEEDBACK.md)。当前已实装 **195 张 TIM2 / 365 个物理成员 / 512 个图字字段**（下文 `e97f` 的 191 / 359 / 505 为历史记录）。
 - **即时演算过场字幕（可选）**：仅在显式传入 `--subtitle-catalog locales/zh-CN/subtitles.json` 时启用，普通构建默认关闭。当前目录含玩家听审回填的 10 条字幕（覆盖 5 个场景，其中 C012 称呼为基于剧情上下文的消歧推断），并非全部 47 个场景。接口、草稿拒绝、验证与听审网页见 [CUTSCENE_SUBTITLES.md](docs/CUTSCENE_SUBTITLES.md)、[CUTSCENE_AUDIO.md](docs/CUTSCENE_AUDIO.md) 与 [听审回填记录](docs/SUBTITLE_LISTENING_20261106.md)。
 
 ## 输入与环境要求
@@ -14,7 +15,8 @@
 - **支持原盘**：韩版 PS2 **SCKA-20055**，精确大小 `1,696,530,432` 字节，SHA-256：
   `4eacce4ea467ade6ac04f7006c216d8ba6504661bc0e3d11ac990eed7e379c3b`
   完整版本清单位于 `assets/game-version.json`，未知版本会被拒绝写入。
-- **运行环境**：Python 3.11+，基础构建与核心测试依赖锁定在 `requirements.txt`（未安装可选 `requirements-hd.txt` 时，区域掩码、调色板与对比面板测试仍以纯 Python/Pillow 实跑，仅重度 4× 矩阵投影测试自动 `skipped`；安装 `requirements-hd.txt` 后全部实跑）。
+- **运行环境**：Python 3.11+，构建与全部测试的依赖锁定在 `requirements.txt`。
+- **唯一游戏输入**：只读取上面的韩文原盘。正文、图片与字库都从原盘解出后再写回，不读取英文补丁、外部高清包或其他版本的游戏文件。
 - **字体来源**：按 revision、URL 和 SHA-256 锁定的 Noto Sans CJK SC Regular（通过 `tools/fetch_font.py` 获取，不依赖本机系统字体）。正文构建不依赖上游英文资源。
 
 ## 标准构建与验证步骤
@@ -107,10 +109,3 @@ python -X utf8 tools/inspect_graphics_text.py --iso "原版.iso" --preview-only 
 ## 验证记录与本地存储清理
 
 本地交付目录附带 `VERIFICATION.txt`，保存完整命令、输入、输出、退出码与回滚结果。磁盘清理策略与归档记录见 [BUILD_STORAGE.md](docs/BUILD_STORAGE.md)（仅保留原盘与最新测试 ISO 两份镜像，完整游戏文件与原始贴图不提交 Git）。
-
-## 可选高清贴图与高清字库
-
-原生 ISO 与可选 PCSX2 高清替换包相互独立：
-
-- **同稿高清图字（现行 195 源流程）**：先用 `tools/port_texture_pack.py` 从外部 `20055_HD_Textures` 生成经过来源/材质筛选的基包，再用 `tools/build_hd_localization.py` 在高清底图上直接绘制全部 195 个中文 TIM2 源（早期的“15 高清 + 180 原生回退”仅作为历史兼容基线）。详见 [HD_LOCALIZATION.md](docs/HD_LOCALIZATION.md) 和 [EXTERNAL_HD_PORT.md](docs/EXTERNAL_HD_PORT.md)。
-- **4× 高清主字库与独立高清图字包**：主字库从锁定轮廓以 4× 重新栅格，独立重建、安装到真实 `Textures` 目录及回滚步骤见 [HD_TEXTURES.md](docs/HD_TEXTURES.md)。

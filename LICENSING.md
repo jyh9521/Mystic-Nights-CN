@@ -28,15 +28,8 @@
 | Noto Sans CJK SC Regular | SIL OFL 1.1 · [noto-cjk](https://github.com/notofonts/noto-cjk) | 按 `assets/font-source.json` 下载并校验，保留原许可 |
 | Pillow | HPND · [Pillow](https://github.com/python-pillow/Pillow) | 通过锁定依赖安装，不捆绑二进制 |
 | fontTools | MIT · [fonttools](https://github.com/fonttools/fonttools) | 通过锁定依赖安装，不捆绑二进制 |
-| `xxhash==3.6.0`（可选高清依赖） | BSD-2-Clause（Python 包与底层 xxHash） | 通过锁定依赖安装，不捆绑二进制 |
-| NumPy 2.5.1（可选高清采样依赖） | `BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0` | 通过锁定依赖安装，不捆绑二进制 |
 
 构建生成的字体图集仍遵循对应字体许可，未修改像素来自玩家本地原盘；仓库仅发布重建方法与稀疏差分，不提交完整图集或 RES。
-
-## 可选高清显示与外部高清包
-
-- **PCSX2 高清替换接口**：PSMT8 地址/哈希、精确 CLUT 文件名及 PNG 原始 alpha 行为依据 PCSX2 **v2.9.155** 的 `GSTables.cpp`、`GSTextureCache.cpp`、`GSTextureReplacements.cpp` 与 `GSXXH.cpp` 公开行为独立实现，未提交或复制任何 GPL 模拟器源码。
-- **本地外部高清包适配**：2026-11-07 玩家指定的本地 `20055_HD_Textures` 包含 9,207 个 DDS，其作者、发布版本与再分发许可均未判定。本项目的适配与同稿高清工具均独立编写，不将外部素材标为 MIT 或本项目原创；完整输入、兼容包与纹理仅保留在被 Git 忽略的 `build/` 及本地安装目录，仓库只保存受源绑定的编辑区域差分/细节配方。详见 [EXTERNAL_HD_PORT.md](docs/EXTERNAL_HD_PORT.md) 与 [HD_LOCALIZATION.md](docs/HD_LOCALIZATION.md)。
 
 ## 原版游戏资源
 

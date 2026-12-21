@@ -8,7 +8,6 @@
 - **即时演算过场脚本与相机**：CRLF 行命令、6 字节统一节点、24 字节 `CAPTION`、camera BIN 头与同尺寸注入见 [CUTSCENE_SUBTITLES.md](CUTSCENE_SUBTITLES.md)；过场 `SOUND`（8 字节，reader 明确忽略 `POSITION` token `0x151`）及七处 ELF 守卫见 [SUBTITLE_LISTENING_20261106.md](SUBTITLE_LISTENING_20261106.md)。
 - **过场音频（VAG / MIH / MIB）**：48 字节 big-endian VAG 头、64 字节 little-endian MIH 头与 MIB 交错布局见 [CUTSCENE_AUDIO.md](CUTSCENE_AUDIO.md)。
 - **网络字体（Sony `libpfont` PF）**：完整头、子字体、位图与调色板布局见 [NETWORK_FONT.md](NETWORK_FONT.md)。
-- **CLUT16 显式 TEXA 与高清键**：RGB5 左移、显式 TEXA 与精确替换键见 [HD_PALETTE_PROFILES.md](HD_PALETTE_PROFILES.md)。
 
 ## 光盘与原生游戏容器
 
@@ -113,7 +112,3 @@
 | `整盘稀疏补丁` v1（`.mnp.zip`） | 固定时间戳 ZIP，内含 `manifest.json` 与各段 before/after；`patch.py` / `tools/apply_patch.py` 支持正反向哈希校验，拒绝路径穿越与重叠 |
 | `disc-image-review` v1 / `disc-image-feedback` v1 | 离线左右对照筛查清单（1,141 载体，稳定 ID `tim2:<原SHA>` / `rgb24:<原SHA>`，顺序由 `assets/image-review-order.json` 锁定）与意见交换 JSON/CSV；质量清单 `material_regressions` 支持 `expectation: preserved \| changed` |
 | `runtime-install-receipt` v1 | 可选 PNACH 安装收据（profile、目录、CRC 文件名、备份与前后哈希）；`assets/runtime-patches.json` 记录 EE VA 与原/新指令字 |
-| `hd-artwork-recipe` v1 | 独立高清图字配方（`scale`/`serial`/`textures`、`base_delta`、`allowed_hd_rectangles`、不重叠 `layers` RLE，支持 `replace-region`、`rgb-mask-keep-alpha`、`rgba-mask`） |
-| `hd-image-localization-catalogue` / `hd-localized-artwork-guide` v1 | 同稿高清 195 源区域配方，绑定 `graphics.json` 原 SHA、4× 几何、display 域 RGBA RLE（输出按完整原生 CLUT 转换，不默认再乘 2）及可选显式 HD donor；支持 `encoding=gzip-json`（`mtime=0`、声明 `decoded_size`、上限 64 MiB） |
-| `pcsx2-hd-main-font-pack` / `pcsx2-hd-artwork-pack` v1 | 精确 `texture-clut-bits` 键清单与 PNG 校验元数据 |
-| `pcsx2-source-bound-texture-port` v1 / `texture-pack-port-diff` v1 / `external-hd-material-review` v1 / `texture-bundle-install-receipt` v1 | 外部高清包整组分类清单、退役差分、材质视觉排除配方与流式事务安装收据（状态机：`prepared` / `installed` / `rolling-back` / `rolled-back` / `aborted-restored` / `recovery-blocked`），详见 [EXTERNAL_HD_PORT.md](EXTERNAL_HD_PORT.md) 与 [HD_LOCALIZATION.md](HD_LOCALIZATION.md) |

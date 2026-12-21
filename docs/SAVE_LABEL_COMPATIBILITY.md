@@ -17,7 +17,7 @@
 1. **持久化字码本**：将字码表作为 locale 数据提交到 `locales/<locale>/font-mapping.json`（格式见 [FILE_FORMATS.md](FILE_FORMATS.md)）。中文码本固定保留与玩家旧存档匹配的 1,433 个原分配，并将“喂”追加到剩余合法槽位，合计 **1,434 字**。
 2. **构建强约束**：`build_locale.py` 将码本传入 `localized_resources` 与 `build_font(existing_mapping=...)`，照常核验保留码位、原 FNT 成员与一字一码规则。普通构建遇到码本中不存在的新字会直接报错，且移除或停用的旧字符仍保留原码位、不可回收复用。
 3. **清单一并校验**：`manifest.json` 嵌入码本与规范 JSON SHA-256；独立验证器核对码本与实际映射完全一致后再回读 8 页原生字库。
-4. **配套更新**：原生 ISO 与可选 8 页 HD 字库须同步重建，记忆卡本身不修改；若 ELF CRC 变化，需用项目安装器同步更新 PNACH 与游戏设置（保留玩家既有选项）。
+4. **配套更新**：原生 ISO 须同步重建，记忆卡本身不修改；若 ELF CRC 变化，需用项目安装器同步更新 PNACH 与游戏设置（保留玩家既有选项）。
 
 ## 显式追加新字流程
 
@@ -27,7 +27,7 @@
 python -X utf8 tools/extend_font_mapping.py --iso "原版.iso" --build-manifest build/full-text/manifest.json --mapping locales/zh-CN/font-mapping.json --characters "新字" --output build/extended-font-mapping.json
 ```
 
-替换码本后重新构建并验证原生 ISO 与配套 HD 字库。干净检出构建直接使用已提交的 `font-mapping.json`，不依赖历史版本目录。
+替换码本后重新构建并验证原生 ISO。干净检出构建直接使用已提交的 `font-mapping.json`，不依赖历史版本目录。
 
 ## 后续全量复核与构建门禁（2026-11-08）
 

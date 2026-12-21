@@ -20,7 +20,7 @@
 
 - 从当前 ISO 逐项回读全部 **142 个物理 `ALIAS` 字段**，对照结构化译文、原固定槽与当前码本。
 - 固定兼容基线的全部房间旧字节均恢复正确读法：修复前同一回放为 **141/142 错显**，修复后为 **0/142**。
-- 全部 142 个名称编码加 NUL 后均满足 `SAVEHEADER` 的 32 字节槽容量；配套安装的 8 页 HD 字库文件与原生页哈希键核对一致。
+- 全部 142 个名称编码加 NUL 后均满足 `SAVEHEADER` 的 32 字节槽容量（当时另核对了已安装的 HD 字库，该功能已于 2026-12-21 移除）。
 - 有效存档的地名为“数据保管室”：逻辑偏移 `1536080` 位于在用 `SAVEHEADER`，偏移 `8384592` 位于保留闪存备份块（同一有效存档的两份字节，并非两个存档）。
 
 ### 2. 持久快捷语（新发现 20 项 `open`）
@@ -48,7 +48,7 @@
 
 ```powershell
 $env:PYTHONPATH = 'build/dependencies/hd;src'
-python -X utf8 tools/audit_save_labels.py --iso build/full-text/Mystic-Nights-zh-CN-full-text.iso --manifest build/full-text/manifest.json --card "用户目录/memcards/Mcd001.ps2" --card "用户目录/memcards/Mcd001.ps2.bak" --card "用户目录/memcards/Mcd001.ps2.bak2" --card "用户目录/memcards/Mcd002.ps2" --hd-package build/full-text/hd-font --profile "用户目录" --previews --fail-on-any-issues --output build/save-text-audit
+python -X utf8 tools/audit_save_labels.py --iso build/full-text/Mystic-Nights-zh-CN-full-text.iso --manifest build/full-text/manifest.json --card "用户目录/memcards/Mcd001.ps2" --card "用户目录/memcards/Mcd001.ps2.bak" --card "用户目录/memcards/Mcd001.ps2.bak2" --card "用户目录/memcards/Mcd002.ps2" --previews --fail-on-any-issues --output build/save-text-audit
 ```
 
 在清除前的旧卡输入下，`--fail-on-any-issues` 因 20 条旧快捷语返回退出码 `1`，`--fail-on-room-issues` 仅守卫房间/存档地名则返回 `0`（两者报告均保留全部 20 条发现）。本地完整 HTML 与 JSON 报告位于 `build/save-compat-audit-20261108/MODIFIED_FILE/`。

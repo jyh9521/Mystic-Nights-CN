@@ -6,7 +6,7 @@
 ## 一、存档兼容与记忆卡
 
 ### 1. 字符集哪怕只多一个字，也会破坏旧存档字码（Verified）
-在旧 1,433 字映射中加入“喂”字时，未传入 `existing_mapping` 的分配器从头按 Unicode 重排，导致 1,108 个旧字换码，旧存档里的“数据保管室”因此显示为“敬换保算客”。当次 manifest 自洽校验测不出这种跨版本语义破坏。**解法**：将字码本持久化提交至 `locales/<locale>/font-mapping.json`，保留停用字符分配，新字显式追加，并同步更新原生 ISO、HD 字库与基于 ELF CRC 的可选补丁。详见 [SAVE_LABEL_COMPATIBILITY.md](SAVE_LABEL_COMPATIBILITY.md)。
+在旧 1,433 字映射中加入“喂”字时，未传入 `existing_mapping` 的分配器从头按 Unicode 重排，导致 1,108 个旧字换码，旧存档里的“数据保管室”因此显示为“敬换保算客”。当次 manifest 自洽校验测不出这种跨版本语义破坏。**解法**：将字码本持久化提交至 `locales/<locale>/font-mapping.json`，保留停用字符分配，新字显式追加，并同步更新原生 ISO 与基于 ELF CRC 的可选补丁。详见 [SAVE_LABEL_COMPATIBILITY.md](SAVE_LABEL_COMPATIBILITY.md)。
 
 ### 2. 原始字节命中、空槽文件与默认快捷语的三个陷阱（Verified offline）
 - 同一“数据保管室”字节在卡内命中两次：一次在有效 `SAVEHEADER`，一次在保留闪存备份块；目录内分配的 10 个 `SAVEDATE` 文件有 9 个是全零空槽。必须结合目录/FAT、头字段与存档体统计有效存档。
@@ -72,15 +72,9 @@
 - **同色索引别名**：原 CLUT 含多个相同 RGBA 的索引，增量再导入时使用可选 `--reference` 与 `reference_rectangles` 保留已认可区域的原索引别名，同时让恢复区回到原盘索引。
 - **锚点跨轴对齐**：同高度、同间距不保证与 O/X/△/□/L1/R1 图标水平居中，现通过 `max_cross_axis_center_error_twice`（半像素整数单位）校验。
 
-## 五、高清贴图、运行补丁与构建运维
+## 五、运行补丁与构建运维
 
-### 17. 外部高清包适配与同稿高清陷阱（Verified）
-- 提高 3D 内部分辨率不会自动高清化 13px 字库；`CLUT-less` 文件名不代表通配替换；CLUT16 不可直接套用 CLUT32 键生成器。
-- 同 SERIAL / 原哈希 / 4× 不代表外部贴图可直接迁移：9,207 个外部 DDS 中含 6 张未绑定英文界面、42 个未绑定键、扭曲实验室字形及 6 个网格/竖栅被重构变形的材质；4 组共享旧像素哈希在汉化后分裂，不可一对一重命名；异版英文旧字床更宽，须在保持中文 UV 的前提下单独扩展清底区。
-- 15 张高清 + 180 张原生回退不等于完成高清汉化，现行 195 源流程须完整恢复 CLUT（含动态 `TA1 > 128`）并遵循各历史子版本真实母稿（如 `G206`/`G331`、`EXIT21`）。
-- 同尺寸并排对比图不可按文字 bbox 分别居中，说明文字须放在独立页眉（避免 CJK 下行边界污染首行游戏像素）。
-
-### 18. 运行补丁 CRC、安装目录与工具运维（Verified）
+### 17. 运行补丁 CRC、安装目录与工具运维（Verified）
 - **勿照抄宽屏文件名**：上游参考为 `83B9AE36`，本盘原 ELF 的 PCSX2 XOR CRC 实为 `2383B74A`（不是 CRC-32），汉化后亦须重算；PNACH 生成在 `build/` 不等于已安装进模拟器用户目录（非便携模式下程序目录不是用户数据目录）。
 - **修改副本与回滚副本分离**：回滚测试在独立副本进行，差分 `.mnp.zip` 不是 xdelta 格式。
 - **Windows 发布串行与 PowerShell 兼容**：同卷目录发布须在所有校验进程退出后用 `[IO.Directory]::Move` 串行执行（避免 `Move-Item` 半途失败移动部分子文件）；不要假定 `powershell.exe` 一定加载了 `Get-FileHash`，改用 `.NET` 流式 `SHA256.ComputeHash`；Windows 脚本写 JSON 显式使用 LF；命令日志统一 `stage-<label>.json` 前缀，避免覆盖程序自身的结构化报告（如 `cleanup.json`）。

@@ -1,6 +1,6 @@
 # 《诡秘之夜》简体中文汉化
 
-PlayStation 2 恐怖游戏《Mystic Nights》（韩文名：미스틱 나이츠）的简体中文汉化工程，面向韩版 **SCKA-20055**。
+PlayStation 2 恐怖游戏《Mystic Nights》（韩文名：미스틱 나이츠）的简体中文汉化工程，面向韩版 **SCKA-20055**。全部汉化只以韩文原盘为输入，不依赖英文补丁或外部高清贴图包。
 
 > [!NOTE]
 > **当前状态：测试版（尚未正式发布）。**
@@ -10,7 +10,8 @@ PlayStation 2 恐怖游戏《Mystic Nights》（韩文名：미스틱 나이츠�
 
 - **剧情与界面文本**：已覆盖全部已提取的剧情对话、场景房间名、系统提示、菜单、道具名称与说明、文档、服务协议及联网设置；已加入中文禁行首标点折行支持。
 - **图片文字**：界面、场景标牌、门卡与画廊中的可读图片文字均已按原图风格重绘；原画中过于模糊、无法可靠辨认的手写注释与极小微字保持原貌，不作猜译。
-- **可选增强（默认不写入 ISO）**：支持独立构建 4× 高清字库与同稿高清图字替换包、16:9 宽屏补丁与三项独立金手指，以及显式启用的即时演算过场字幕（目前含 5 个场景 10 条已听审字幕，其余场景待补充）。
+- **可选增强（默认不写入 ISO）**：16:9 宽屏补丁与三项独立金手指，以及显式启用的即时演算过场字幕（目前含 5 个场景 10 条已听审字幕，其余场景待补充）。
+- **不提供高清贴图**：自 2026-12-21 起移除 PCSX2 高清字库与高清贴图替换包，只维护原生分辨率汉化，详见 [移除高清贴图记录](docs/DROP_HD_TEXTURES.md)。
 
 更多详情请查阅：
 
@@ -30,7 +31,7 @@ python -X utf8 tools/fetch_font.py
 python -X utf8 tools/build_locale.py --iso "原版游戏.iso" --locale zh-CN
 ```
 
-构建产物默认输出到 `build/full-text/`，不会修改原版 ISO，也不会启动模拟器或改动任何 PCSX2 配置与存档。完整的输入校验、可选高清包、运行时补丁安装及可逆回滚步骤见 [BUILDING.md](BUILDING.md)。
+构建产物默认输出到 `build/full-text/`，不会修改原版 ISO，也不会启动模拟器或改动任何 PCSX2 配置与存档。完整的输入校验、运行时补丁安装及可逆回滚步骤见 [BUILDING.md](BUILDING.md)。
 
 ## 项目文档
 
@@ -39,7 +40,7 @@ python -X utf8 tools/build_locale.py --iso "原版游戏.iso" --locale zh-CN
 | 构建、验证与回滚 | [BUILDING.md](BUILDING.md) · [构建规范](docs/BUILD_STANDARD.md) · [安装与恢复规范](docs/INSTALLATION_STANDARD.md) |
 | 翻译与中文风格 | [TRANSLATING.md](TRANSLATING.md) · [简体中文风格](locales/zh-CN/STYLE.md) · [全文进度](docs/TRANSLATION_PROGRESS.md) |
 | 逆向与文件格式 | [TECHNICAL.md](TECHNICAL.md) · [文件格式](docs/FILE_FORMATS.md) · [技术陷阱](docs/PITFALLS.md) |
-| 图片与高清贴图 | [图像文字调查](docs/GRAPHICS_TEXT.md) · [原风格重绘](docs/ARTWORK_REVIEW.md) · [同稿高清汉化](docs/HD_LOCALIZATION.md) |
+| 图片文字 | [图像文字调查](docs/GRAPHICS_TEXT.md) · [原风格重绘](docs/ARTWORK_REVIEW.md) · [移除高清贴图记录](docs/DROP_HD_TEXTURES.md) |
 | 过场字幕与补丁 | [即时演算字幕](docs/CUTSCENE_SUBTITLES.md) · [过场语音](docs/CUTSCENE_AUDIO.md) · [宽屏与金手指](docs/RUNTIME_PATCHES.md) |
 | 存档兼容与审计 | [存档地名兼容](docs/SAVE_LABEL_COMPATIBILITY.md) · [旧存档复核](docs/SAVE_TEXT_AUDIT.md) |
 
